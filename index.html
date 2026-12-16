@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xillion</title>
+<meta name="claude:search" content="Xillion, a fan-made daily trivia game for St. X Bombers where the rarest correct answer scores the most. Each day brings seven St. X themed prompts (Jesuit saints, Cincinnati food, Bengals, GCL schools, words with X) with a 20-second timer and a class-year ranking from Freshman to Hall of Fame. Blue varsity look with a bomber plane and Bombers lettering, plus a prompt maker for scheduling questions. A daily rarity trivia game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2c78;--deep:#061a4a;--ink:#fff;--mut:#c9d6f5;--gold:#ffd23f;--navy:#0a1f55;--soft:#f2f5fc;--line:#c9d3ea;--red:#e2453c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 80% at 80% 0%,#1d47a8 0,transparent 60%),repeating-linear-gradient(90deg,transparent 0 calc(10vw - 2px),rgba(255,255,255,.05) calc(10vw - 2px) 10vw);pointer-events:none;z-index:-2}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.plane{position:absolute;right:-12vmin;top:13vh;width:min(86vmin,760px);opacity:.24;transform:rotate(-14deg);animation:fly 9s ease-in-out infinite alternate}
+@keyframes fly{to{transform:rotate(-14deg) translate(-2.5vmin,-1.5vmin)}}
+.bombers{position:absolute;left:-1vw;bottom:-3vw;margin:0;font:400 19vw/1 Graduate,serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.1);white-space:nowrap}
+.bigx{position:absolute;left:-6vmin;top:34vh;width:34vmin;opacity:.06}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 32px;color:var(--mut);font-size:14px}
+header{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;max-width:1040px;margin:0 auto;padding:18px 16px 10px}
+.mark{font-family:Graduate,Georgia,serif;font-size:clamp(34px,6vw,50px);line-height:1.05;margin:0;font-weight:400}
+.mark span{display:block;font:600 15px/1.3 Archivo,sans-serif;color:var(--gold)}
+nav{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:600 16px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+nav button[aria-current=true]{background:var(--ink);color:var(--navy);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1040px;margin:0 auto;padding:8px 16px 56px}
+.card{color-scheme:light;background:#fff;color:var(--navy);border-radius:22px;padding:clamp(20px,4vw,38px);box-shadow:0 16px 0 var(--deep)}
+.card .pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.view[hidden]{display:none}
+h2{font:800 clamp(32px,5vw,48px)/1.05 Archivo,sans-serif;margin:6px 0 12px}
+h3{font:800 22px/1.2 Archivo,sans-serif;margin:0 0 10px}
+.kick{font-weight:600;color:#47609a;margin:0}
+.muted{color:#55689a}
+.note{color:var(--mut);font-size:15px;max-width:70ch}
+.start{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
+.big{font-size:19px;min-height:56px;padding:0 30px}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:center}
+.rung b{font:400 18px Graduate,serif}
+.rung small{display:block;color:var(--mut);font-size:13px}
+.bar{height:34px;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font-weight:800;color:var(--navy)}
+.b-hof{background:var(--gold)}.b-sr{background:#fff}.b-jr{background:#8fb4ff}.b-so{background:#cfe0ff}.b-fr{background:#9fb0d8}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
+.t-hof{background:#ffd23f;color:#0a1f55}.t-sr{background:#0a1f55;color:#fff}.t-jr{background:#2f6bff;color:#fff}.t-so{background:#cfe0ff;color:#0a1f55}.t-fr{background:#e3e8f2;color:#0a1f55}.t-miss{background:#f8d5d2;color:#8a1610}
+/* play */
+.ptop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pips{display:flex;gap:6px}
+.pip{width:26px;height:10px;border-radius:5px;background:var(--line)}
+.pip.on{background:var(--navy)}
+.q{font:800 clamp(28px,5vw,46px)/1.1 Archivo,sans-serif;margin:22px 0 18px}
+.timer{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin-bottom:18px}
+.timer i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;border-radius:6px}
+.timer.low i{background:var(--red)}
+form.ans{display:flex;gap:10px;flex-wrap:wrap}
+input,textarea,select{font:16px Archivo,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;color:var(--navy);background:#fff}
+textarea{resize:vertical;min-height:64px}
+form.ans input{flex:1 1 240px;font-size:22px;min-height:58px}
+.hint{min-height:1.6em;margin:10px 0 0;font-weight:600;color:var(--red)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.reveal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:6px}
+.got{font:800 26px/1.2 Archivo,sans-serif;margin:6px 0 10px;overflow-wrap:anywhere}
+.pts{font:400 64px/1 Graduate,serif;margin:10px 0}
+.top{display:grid;gap:7px;margin:8px 0 0;padding:0;list-style:none}
+.top li{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center}
+.top .fill{position:relative;background:var(--soft);border-radius:8px;min-height:34px;display:flex;align-items:center;padding:0 10px;overflow:hidden}
+.top .fill i{position:absolute;inset:0 auto 0 0;background:#cfe0ff}
+.top .fill span{position:relative;font-weight:600;overflow-wrap:anywhere}
+.top li.me .fill i{background:var(--gold)}
+.top em{font-style:normal;font-weight:800;text-align:end}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+/* done */
+.final{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.score{font:400 clamp(72px,14vw,120px)/1 Graduate,serif;margin:4px 0}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 6px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:#55689a;font-weight:600}
+td.n{text-align:end;font-weight:800;white-space:nowrap}
+.board{margin-top:30px}
+.board table td,.board table th{border-color:rgba(255,255,255,.2);color:var(--ink)}
+.board tr.me td{color:var(--gold);font-weight:800}
+.sq{letter-spacing:2px}
+/* maker */
+.mk-head{display:flex;gap:16px;flex-wrap:wrap;align-items:end}
+.mk-head label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin:16px 0 6px}
+.days button{flex:none;min-height:56px;border-radius:12px;padding:4px 12px;font-size:14px;line-height:1.2;border-color:var(--line);color:var(--navy)}
+.days button.has{background:#e3ecff;border-color:#8fb4ff}
+.days button.sel{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.days small{display:block;font-weight:400}
+.pc{background:var(--soft);border-radius:16px;padding:16px;margin-top:14px;display:grid;gap:10px}
+.pc header{padding:0;margin:0;max-width:none;justify-content:space-between}
+.pc label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.pc .tl>span{display:flex;gap:8px;align-items:center;font-weight:600}
+.pc .chk{display:flex;gap:8px;align-items:center;font-weight:400}
+.pc .chk input{width:22px;height:22px;padding:0;accent-color:var(--navy)}
+.pc button{min-height:38px;font-size:14px;padding:0 14px}
+.pc header{gap:8px;flex-wrap:wrap}.pc header h3{margin-right:auto}
+.pc .cnt{margin:-4px 0 0;font-size:13px;color:#5a6785}.pc .cnt.warn{color:#7a5a00}
+.status{font-weight:600;min-height:1.5em;margin:10px 0 0}
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#flight{position:relative;border-radius:22px;overflow:hidden;height:clamp(210px,34vh,320px);margin-bottom:22px;box-shadow:0 16px 0 var(--deep);background:#2a63d4}
+#flight[hidden]{display:none}
+#fl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:18px;bottom:12px;color:#fff;text-shadow:0 2px 10px rgba(4,12,40,.7)}
+.hud p{margin:0;font-weight:600}
+.hud b{font:400 clamp(30px,5.5vw,46px)/1 Graduate,serif;margin-right:4px}
+.hud small{display:block;font-size:14px;font-weight:600}
+.route{position:absolute;left:24px;right:24px;top:14px;height:34px}
+.route .ln{position:absolute;left:0;right:0;top:5px;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}
+.route .done{right:auto;width:0;background:var(--gold)}
+.route .st{position:absolute;top:1px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#fff;border:2px solid #0b2c78}
+.route .st.pass{background:var(--gold)}
+.route .lb{position:absolute;top:15px;transform:translateX(-50%);font-size:12px;font-weight:600;color:#fff;white-space:nowrap;text-shadow:0 1px 6px rgba(4,12,40,.8)}
+.route .l0{transform:none}.route .l1{transform:translateX(-100%)}
+@media(max-width:600px){.route .lb:not(.l0):not(.l1){display:none}}
+.route .me{position:absolute;top:-3px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 3px rgba(255,210,63,.35)}
+.mi-l{font:400 22px Graduate,serif;margin:0 0 10px}
+#d-where{font-weight:800;font-size:19px;margin:0 0 6px}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(max-width:760px){.start,.reveal,.final{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:7em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.shake,.plane{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+<svg class="plane" viewBox="-260 0 460 120"><defs><linearGradient id="trail" x1="1" x2="0"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<g stroke="url(#trail)" stroke-width="3" stroke-linecap="round"><path d="M86 22H-260M86 40H-220M86 80H-220M86 98H-260"/></g>
+<g fill="#fff"><path d="M18 57.5 166 55q18 5 0 10L18 62.5z"/><path d="M92 56h20L97 4H85zM92 64h20L97 116H85z"/><path d="M20 58h13l-5-24h-8zM20 62h13l-5 24h-8z"/>
+<ellipse cx="101" cy="22" rx="10" ry="3.6"/><ellipse cx="104" cy="40" rx="10" ry="3.8"/><ellipse cx="104" cy="80" rx="10" ry="3.8"/><ellipse cx="101" cy="98" rx="10" ry="3.6"/></g></svg>
+<svg class="bigx" viewBox="0 0 100 100"><path fill="#fff" d="M6 4h26l18 28L68 4h26L63 50l31 46H68L50 68 32 96H6l31-46z"/></svg>
+<p class="bombers">Bombers</p>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header>
+  <h1 class="mark">Xillion<span>The daily game for St. X Bombers</span></h1>
+  <nav>
+    <button id="nav-play" aria-current="true">Play</button>
+    <button id="nav-make" hidden>Prompt maker</button>
+    <claude-people></claude-people>
+    <claude-share></claude-share>
+  </nav>
+</header>
+
+<main>
+  <section id="flight" aria-label="Your flight">
+    <canvas id="fl" aria-hidden="true"></canvas>
+    <div class="route" id="route"></div>
+    <div class="hud"><p><b id="h-mi">0</b> miles flown</p><small id="h-next">Next stop: Dayton in 50 mi</small></div>
+  </section>
+  <!-- START -->
+  <section class="view" id="v-start">
+    <div class="start">
+      <div class="card">
+        <p class="kick" id="s-date">Loading today's prompts…</p>
+        <h2>Say what nobody else says.</h2>
+        <p>Fly your bomber from Finneytown to Rome. Seven prompts, 20 seconds each. Any correct answer counts, but the rarer it is, the farther you fly.</p>
+        <div class="row">
+          <button class="pri big" id="s-go" disabled>Start</button>
+          <span class="muted" id="s-status"></span>
+        </div>
+      </div>
+      <div>
+        <div class="ladder" id="ladder"></div>
+        <p class="note">Every answer has a set rarity, picked by whoever wrote the prompt. Same answer, same miles, for everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="view" id="v-play" hidden>
+    <div class="card">
+      <div class="ptop">
+        <span class="kick" id="p-num">Prompt 1 of 7</span>
+        <div class="pips" id="pips"></div>
+        <span class="kick" id="p-score">0 pts</span>
+      </div>
+      <p class="q" id="p-q"></p>
+      <div id="p-ask">
+        <div class="timer" id="timer"><i id="tbar"></i></div>
+        <form class="ans" id="p-form" autocomplete="off">
+          <input id="p-in" maxlength="60" placeholder="Type your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false">
+          <button class="pri big" type="submit">Lock it in</button>
+        </form>
+        <p class="hint" id="p-hint" aria-live="polite"></p>
+      </div>
+      <div id="p-rev" hidden>
+        <div class="reveal">
+          <div>
+            <span class="chip" id="r-chip"></span>
+            <p class="got" id="r-ans"></p>
+            <p class="pts" id="r-pts">+0 mi</p><p class="muted" id="r-sub"></p>
+            <p class="muted" id="r-why"></p>
+          </div>
+          <div>
+            <h3>What people said</h3>
+            <ul class="top" id="r-top"></ul>
+          </div>
+        </div>
+        <div class="row"><button class="pri big" id="r-next">Next prompt</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONE -->
+  <section class="view" id="v-done" hidden>
+    <div class="card final">
+      <div>
+        <p class="kick" id="d-date"></p>
+        <p class="score" id="d-score">0</p>
+        <p class="mi-l">miles flown</p>
+        <p id="d-where"></p>
+        <p class="muted" id="d-pts"></p>
+        <p class="sq" id="d-sq"></p>
+        <div class="row"><button class="pri" id="d-copy">Copy my result</button><span class="muted" id="d-copied" aria-live="polite"></span></div>
+        <p class="muted">New prompts drop every day.</p>
+      </div>
+      <table><thead><tr><th>Prompt</th><th>You said</th><th>Tier</th></tr></thead><tbody id="d-rows"></tbody></table>
+    </div>
+    <div class="board">
+      <h3>Today's leaderboard</h3>
+      <table><tbody id="lb"></tbody></table>
+      <p class="note" id="lb-note"></p>
+    </div>
+  </section>
+
+  <!-- MAKER -->
+  <section class="view" id="v-make" hidden>
+    <div class="card">
+      <h2>Prompt maker</h2>
+      <p class="muted">Pick a day, write seven prompts (or let Claude draft them), and save. Everyone gets that day's set automatically.</p>
+      <div class="days" id="m-days"></div>
+      <div class="mk-head">
+        <label>Day<input type="date" id="m-date"></label>
+        <label style="flex:1 1 220px">Theme (optional)<input id="m-theme" placeholder="e.g. Christmas break, finals week, sports"></label>
+        <button class="pri" id="m-draft" hidden>Draft all 7 with Claude</button>
+      </div>
+      <p class="muted" style="margin-top:12px">Sort each prompt's answers into the five tiers, most common first. Freshman should have the most answers and each rarer tier fewer, down to 1 or 2 in Hall of Fame. That's a guide, not a rule: Save keeps answers exactly where you put them, and Balance tiers reshapes a prompt only if you press it. Separate answers with commas or new lines, and join spellings of one answer with a slash, like <b>Chick-fil-A/chickfila</b>. An answer that isn't on any list doesn't count, unless you tick "accept any answer" (then it scores as Junior).</p>
+      <div id="m-cards"></div>
+      <div class="row">
+        <button class="pri big" id="m-save">Save this day</button>
+        <button id="m-clear">Clear</button>
+        <button id="m-del">Delete this day</button>
+      </div>
+      <p class="status" id="m-status" aria-live="polite"></p>
+      <details>
+        <summary>Copy or paste as JSON</summary>
+        <p class="muted">Paste a set Claude wrote for you in chat, or copy this day to keep a backup.</p>
+        <textarea id="m-json" rows="6" placeholder='{"prompts":[{"q":"Name a ...","tiers":{"fr":["..."],"so":[],"jr":[],"sr":[],"hof":[]}}]}'></textarea>
+        <div class="row"><button id="m-copy">Copy this day</button><button id="m-paste">Load pasted JSON</button></div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer>Fan-made by St. X students for fun. Not an official St. Xavier High School site.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- tuning ---------- */
+const SECONDS=20, N=7, OPEN_TIER='jr';
+const TIERS=[
+  {id:'hof',name:'Hall of Fame',pts:100,sq:'🟨',rule:'the 1 or 2 deepest cuts'},
+  {id:'sr', name:'Senior',      pts:75, sq:'🟦',rule:'a rare answer'},
+  {id:'jr', name:'Junior',      pts:50, sq:'🟩',rule:'an uncommon answer'},
+  {id:'so', name:'Sophomore',   pts:25, sq:'⬜',rule:'a common answer'},
+  {id:'fr', name:'Freshman',    pts:10, sq:'⬛',rule:'the obvious one'}];
+const MISS={id:'miss',name:"Time's up",pts:0,sq:'✖️'};
+const tier=id=>TIERS.find(t=>t.id===id)||MISS;
+const TIER_IDS=['fr','so','jr','sr','hof'];
+/* Each prompt stores tiers:{fr,so,jr,sr,hof}. Hall of Fame holds only one or two answers. Older sets used obvious + valid: obvious becomes Freshman, the valid list is split in order (most common first) into Sophomore, Junior and Senior, and its last answer becomes Hall of Fame. */
+/* Pyramid: Freshman holds the most answers and each rarer tier holds fewer (about 40/30/20/10 of the rest), down to the 1 or 2 Hall of Fame answers. */
+function shape(n,h){
+  for(let k=4;k>=1;k--){const s=[],sum=k*(k+1)/2;let lo=h+1,rest=0;
+    for(let i=k-1;i>=1;i--){s[i]=Math.max(lo,Math.round(n*(k-i)/sum));lo=s[i]+1;rest+=s[i]}
+    s[0]=n-rest;if(k===1||s[0]>s[1]){while(s.length<4)s.push(0);return s}}
+  return[n,0,0,0];
+}
+function pyramid(list,hof){const H=[...new Map(splitList(hof).map(x=>[key(x),x])).values()],seen=new Set(H.map(key)),L=splitList(list).filter(x=>{const k=key(x);if(seen.has(k))return false;seen.add(k);return true});if(!H.length&&L.length>=5)H.push(L.pop());
+  const z=shape(L.length,H.length),o={};let at=0;['fr','so','jr','sr'].forEach((id,i)=>{o[id]=L.slice(at,at+=z[i]).join(', ')});o.hof=H.join(', ');return o}
+const tierCounts=t=>TIER_IDS.map(id=>splitList(t[id]).length);
+function isPyramid(c){const nz=c.filter(Boolean);return c[0]>0&&nz.every((v,i)=>i===0||v<nz[i-1])}
+function toTiers(x){
+  if(x&&x.tiers){const o={};TIER_IDS.forEach(id=>o[id]=splitList(x.tiers[id]).join(', '));return o}
+  return pyramid([...splitList(x&&x.obvious),...splitList(x&&x.valid)],[]);
+}
+
+/* Backup St. X set, used when no prompts are posted for today (or the shared store can't be reached). */
+const BONUS={"prompts": [{"q": "Name a Jesuit college or university", "open": false, "must": "", "obvious": "Xavier/Xavier University, Georgetown, Boston College/BC, Gonzaga, Marquette", "valid": "Fordham, Creighton, Loyola Chicago/Loyola University Chicago, Loyola Marymount/LMU, Loyola Maryland/Loyola University Maryland, Loyola New Orleans/Loyola University New Orleans, Loyola, Saint Louis University/SLU/St Louis University, Santa Clara, University of San Francisco/USF, Seattle University/Seattle U, John Carroll, Saint Joseph's/St Joseph's University, Holy Cross/College of the Holy Cross, Fairfield, Canisius, Le Moyne, Scranton/University of Scranton, Regis, Rockhurst, Spring Hill, Detroit Mercy/University of Detroit Mercy, Saint Peter's/St Peter's University, Wheeling/Wheeling University, Gregorian/Pontifical Gregorian University, Sophia University, Ateneo de Manila/Ateneo, Sogang, Deusto, Comillas, Javeriana, Iberoamericana/Ibero"}, {"q": "Name a Catholic high school in the Cincinnati area (not St. X)", "open": false, "must": "", "obvious": "Elder, Moeller/Archbishop Moeller, La Salle", "valid": "Roger Bacon, Purcell Marian, McNicholas/Archbishop McNicholas, Badin, Fenwick, Seton, Mercy McAuley, Ursuline/Ursuline Academy, St Ursula/St Ursula Academy, Mount Notre Dame/MND, Summit Country Day/Summit, Covington Catholic/CovCath, Newport Central Catholic/NCC, Notre Dame Academy/NDA, St Henry, Villa Madonna, Bishop Brossart/Brossart, Holy Cross, Alter, Chaminade Julienne/CJ, Carroll, DePaul Cristo Rey"}, {"q": "Name a Cincinnati chili parlor or local food spot", "open": false, "must": "", "obvious": "Skyline/Skyline Chili, Gold Star/Gold Star Chili, LaRosa's, Graeter's", "valid": "Montgomery Inn, Camp Washington Chili/Camp Washington, Dixie Chili, Empress Chili, Blue Ash Chili, Price Hill Chili, Pleasant Ridge Chili, Frisch's/Frisch's Big Boy/Big Boy, UDF/United Dairy Farmers, Penn Station, Dewey's/Dewey's Pizza, Eli's BBQ/Eli's, Busken/Busken Bakery, Servatii, Aglamesis/Aglamesis Brothers, Holtman's/Holtman's Donuts, Izzy's, Arnold's/Arnold's Bar and Grill, Terry's Turf Club, Zip's/Zip's Cafe, Findlay Market, Taft's/Taft's Ale House, Rhinegeist, Moerlein/Christian Moerlein, Glier's/Glier's Goetta, Goetta, Mio's, Snappy Tomato, Pomodori's, Adriatico's, Jungle Jim's, Tom and Chee, Cheese coney/Coney, Three-way/3-way, Four-way/4-way, Five-way/5-way, Queen City Sausage, Montgomery Inn Boathouse, Kroger"}, {"q": "Name a Jesuit saint or famous Jesuit", "open": false, "must": "", "obvious": "Ignatius/St Ignatius/Ignatius of Loyola/St Ignatius of Loyola, Francis Xavier/St Francis Xavier, Pope Francis", "valid": "Peter Faber/Pierre Favre, Aloysius Gonzaga/St Aloysius, Stanislaus Kostka, John Berchmans, Robert Bellarmine, Peter Canisius, Edmund Campion, Robert Southwell, Nicholas Owen, Isaac Jogues, Jean de Brebeuf/John de Brebeuf, North American Martyrs, Peter Claver, Alberto Hurtado, Miguel Pro, Rupert Mayer, Paul Miki, Francis Borgia, Alphonsus Rodriguez, Claude de la Colombiere, Andrew Bobola, Jose de Anchieta, Matteo Ricci, Jacques Marquette/Father Marquette, Eusebio Kino/Father Kino, Teilhard de Chardin/Pierre Teilhard de Chardin, Gerard Manley Hopkins, Pedro Arrupe, Karl Rahner, Bernard Lonergan, Walter Ciszek, Daniel Berrigan, Greg Boyle/Father Greg Boyle, James Martin/Father James Martin, Anthony de Mello, Avery Dulles, Arturo Sosa, Henry Garnet, Christopher Clavius, Athanasius Kircher, Pierre-Jean De Smet/De Smet, Ignacio Ellacuria, Rutilio Grande, John Courtney Murray, Francisco Suarez, Diego Laynez, Alfonso Salmeron, Simao Rodrigues, Nicolas Bobadilla"}, {"q": "Name a Bengals player, past or present", "open": false, "must": "", "obvious": "Joe Burrow/Burrow, Ja'Marr Chase/Chase, Tee Higgins/Higgins, Joe Mixon/Mixon, Chad Johnson/Ochocinco/Chad Ochocinco", "valid": "Trey Hendrickson, Evan McPherson, Logan Wilson, Sam Hubbard, BJ Hill, Jessie Bates, Chase Brown, Mike Gesicki, Andrei Iosivas, Germaine Pratt, Orlando Brown, Ted Karras, Cam Taylor-Britt, DJ Reader, Tyler Boyd, Jake Browning, Boomer Esiason, Ken Anderson, Anthony Munoz, AJ Green, Andy Dalton, Carson Palmer, Cris Collinsworth, Ickey Woods, Corey Dillon, Rudi Johnson, TJ Houshmandzadeh/Housh, Geno Atkins, Vontaze Burfict, Willie Anderson, Lemar Parrish, Isaac Curtis, David Fulcher, Tim Krumrie, Dan Ross, Pete Johnson, Jim Breech, Max Montoya, Eddie Brown, Takeo Spikes, Jon Kitna, Akili Smith, Ki-Jana Carter, Dan Wilkinson, Carl Pickens, Jeff Blake, Leon Hall, Andrew Whitworth, Domata Peko, Pacman Jones/Adam Jones, Jermaine Gresham, BenJarvus Green-Ellis, Giovani Bernard/Gio Bernard, Mohamed Sanu, Marvin Jones, Tyler Eifert, Dre Kirkpatrick, Carlos Dunlap, Michael Johnson, Kevin Zeitler, Reggie Nelson, Rey Maualuga, Kevin Huber, Mike Nugent, Jonah Williams, CJ Uzomah, Samaje Perine, Chidobe Awuzie, Mike Hilton, Vonn Bell, Eli Apple, Joseph Ossai, Dax Hill, Myles Murphy, Alex Cappa, Trent Brown, Amarius Mims"}, {"q": "Name a word with an X in it", "open": true, "must": "x", "obvious": "Box, Fox, Six, X-ray/Xray, Taxi", "valid": "Ax/Axe, Tax, Wax, Fax, Max, Mix, Fix, Sox, Ox, Ex, Hex, Rex, Vex, Flex, Next, Text, Exit, Exam, Extra, Expert, Explain, Explore, Explode, Express, Excuse, Exact, Excel, Except, Exchange, Excite, Exercise, Exhale, Exist, Expand, Expect, Export, Expose, Extend, Extreme, Example, Exile, Exotic, Exodus, Xavier, Xylophone, Xbox, Xerox, Xenon, Index, Complex, Relax, Climax, Syntax, Matrix, Phoenix, Helix, Appendix, Annex, Duplex, Reflex, Vortex, Mailbox, Toolbox, Sandbox, Jukebox, Lunchbox, Paradox, Detox, Mixer, Boxer, Oxygen, Toxic, Galaxy, Luxury, Anxiety, Texas, Mexico, Saxophone, Sixty, Sixteen, Axle, Axis, Pixel, Jinx, Lynx, Sphinx, Onyx, Proxy, Maximum, Approximately, Exponent, Excellent, Exhausted, Experiment, Flux, Tux/Tuxedo, Deluxe, Faux, Sax, Hoax, Coax, Thorax, Fedex, Netflix, Kleenex, Spandex"}, {"q": "Name a Catholic prayer", "open": false, "must": "", "obvious": "Our Father/Lord's Prayer/The Lord's Prayer, Hail Mary, Glory Be, Sign of the Cross", "valid": "Apostles' Creed, Nicene Creed/Creed, Act of Contrition, Hail Holy Queen/Salve Regina, Memorare, Angelus, Rosary, Suscipe/Take Lord Receive, Anima Christi/Soul of Christ, Prayer for Generosity, Examen/Daily Examen, Prayer of St Francis/Peace Prayer, St Michael Prayer/Prayer to St Michael, Guardian Angel Prayer/Angel of God, Grace Before Meals/Bless Us O Lord/Grace, Divine Mercy Chaplet/Chaplet of Divine Mercy, Magnificat, Te Deum, Regina Caeli, Fatima Prayer/O My Jesus, Act of Faith, Act of Hope, Act of Love/Act of Charity, Morning Offering, Come Holy Spirit, Prayer to St Joseph, Stations of the Cross, Litany of the Saints, Litany of Loreto, Serenity Prayer, Gloria, Sanctus/Holy Holy Holy, Lamb of God/Agnus Dei, Kyrie/Lord Have Mercy, Eternal Rest, Benedictus, Nunc Dimittis, Novena, St Patrick's Breastplate, Jesus Prayer, Litany of Humility, Pater Noster, Ave Maria, Sub Tuum Praesidium, Stabat Mater, Tantum Ergo, O Salutaris, Divine Praises, Confiteor/I Confess, Spiritual Communion/Act of Spiritual Communion"}]};
+
+/* ---------- helpers ---------- */
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const pretty=(k,o={weekday:'long',month:'long',day:'numeric'})=>parseDay(k).toLocaleDateString(undefined,o);
+const TODAY=ymd(new Date());
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['’`.]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/^(the|a|an) /,'');
+const key=s=>{let k=norm(s).replace(/ /g,'');if(k.length>3&&k.endsWith('s')&&!k.endsWith('ss'))k=k.slice(0,-1);return k};
+const splitList=t=>(Array.isArray(t)?t:String(t||'').split(/[\n,;]+/)).map(x=>String(x).trim()).filter(Boolean);
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function build(p){
+  const map=new Map();
+  const T=toTiers(p);
+  TIER_IDS.forEach(t=>splitList(T[t]).forEach(e=>{const al=e.split('/').map(x=>x.trim()).filter(Boolean);if(!al.length)return;al.forEach(a=>{const k=key(a);if(k&&!map.has(k))map.set(k,{canon:al[0],t})})}));
+  const m=String(p.must||'').trim().toLowerCase();
+  return {q:String(p.q||''),open:!!p.open||map.size===0,map,must:m.replace(/^\^/,'').replace(/[^a-z0-9]/g,''),starts:m.startsWith('^')};
+}
+function match(raw,P){
+  const k=key(raw);if(!k)return null;
+  let hit=P.map.get(k);
+  if(!hit&&k.length>=5){const tol=k.length>=9?2:1;let best=tol+1;for(const [ak,v] of P.map){if(Math.abs(ak.length-k.length)>tol)continue;const d=lev(ak,k);if(d<best){best=d;hit=v}}}
+  if(hit)return{c:hit.canon,k:key(hit.canon),t:hit.t,listed:true};
+  if(P.open){const w=norm(raw).replace(/ /g,'');if(P.must&&!(P.starts?w.startsWith(P.must):w.includes(P.must)))return null;if(!/[aeiouy]/.test(w)||/(.)\1\1/.test(w))return null;return{c:raw.trim().slice(0,40),k,t:OPEN_TIER,listed:false}}
+  return null;
+}
+const LS='rarest-stx-v1';
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}};
+const lsSet=v=>{try{localStorage.setItem(LS,JSON.stringify(v))}catch{}};
+
+/* ---------- sound + confetti ---------- */
+let ac=null;
+function tone(f,d=.12,type='triangle',v=.12,at=0){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
+const chord=id=>({hof:[523,659,784,1047],sr:[523,659,784],jr:[440,554,659],so:[392,494],fr:[330,392],miss:[220,165]}[id]||[300]).forEach((f,i)=>tone(f,.25,'triangle',.1,i*.07));
+const fx=$('#fx'),cx=fx.getContext('2d');let parts=[],fxOn=false;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(n,cols){if(calm)return;fx.width=innerWidth;fx.height=innerHeight;for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*900,vy:-Math.random()*700-200,r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,l:1.6});if(!fxOn){fxOn=true;let last=performance.now();const step=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>(p.l-=dt)>0);for(const p of parts){p.vy+=1200*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=dt*8;cx.save();cx.globalAlpha=Math.min(1,p.l);cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()}if(parts.length)requestAnimationFrame(step);else{fxOn=false;cx.clearRect(0,0,fx.width,fx.height)}};requestAnimationFrame(step)}}
+
+/* ---------- flight: Finneytown to Rome, rarer answers fly farther ---------- */
+const MPP=7, GOAL=700*MPP;
+const STOPS=[{m:0,n:'Finneytown',lb:1},{m:50,n:'Dayton'},{m:100,n:'Columbus'},{m:220,n:'Cleveland'},{m:260,n:'Pittsburgh'},{m:400,n:'Washington, D.C.'},{m:570,n:'New York',lb:1},{m:740,n:'Boston'},{m:1250,n:'Halifax'},{m:1900,n:"St. John's"},{m:3700,n:'Dublin',lb:1},{m:4000,n:'London'},{m:4150,n:'Paris'},{m:4300,n:'Loyola, Spain'},{m:4900,n:'Rome',lb:1}];
+const OCEAN=[1960,3640];
+const fmt=n=>Math.round(n).toLocaleString();
+const fl=$('#fl'),fc=fl.getContext('2d');let FW=0,FH=0,dpr=1;
+const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);FW=fl.clientWidth;FH=fl.clientHeight;fl.width=Math.round(FW*dpr);fl.height=Math.round(FH*dpr)};
+const flRO=new ResizeObserver(fit);flRO.observe(fl);
+let cam=0,target=0,drift=0,prop=0,lastF=performance.now(),floaters=[];
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mix=(c1,c2,t)=>{const a=rgb(c1),b=rgb(c2);return`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')})`};
+const SKY=[[0,'#2a63d4','#a8d6ff'],[.38,'#2d59c2','#ffd49a'],[.58,'#3b2f7f','#ff8f6b'],[.78,'#111d55','#4b4f9c'],[1,'#070d2c','#1f2f73']];
+function skyAt(t){for(let i=1;i<SKY.length;i++)if(t<=SKY[i][0]){const a=SKY[i-1],b=SKY[i],k=(t-a[0])/(b[0]-a[0]);return[mix(a[1],b[1],k),mix(a[2],b[2],k)]}return[SKY[4][1],SKY[4][2]]}
+const land=m=>{const d=Math.min(m-OCEAN[0],OCEAN[1]-m);return d<=0?1:Math.max(0,1-d/45)};
+function setFlight(mi,instant){target=mi;if(instant||calm)cam=mi}
+function flyBy(gain){floaters.push({t:gain>0?`+${fmt(gain)} mi`:'Stalled',life:1.8,g:gain})}
+const circ=(x,y,r)=>{fc.beginPath();fc.arc(x,y,r,0,7);fc.fill()};
+function puff(x,y,s,a){fc.fillStyle=`rgba(255,255,255,${a})`;fc.beginPath();for(const [dx,dy,r] of [[0,0,.5],[.45,.08,.38],[-.45,.1,.34],[.15,-.25,.36],[-.7,.3,.22],[.75,.3,.22]]){fc.moveTo(x+dx*s+r*s,y+dy*s);fc.arc(x+dx*s,y+dy*s,r*s,0,7)}fc.moveTo(x-s*.7,y+s*.52);fc.rect(x-s*.7,y+s*.2,s*1.4,s*.32);fc.fill('nonzero')}
+function clouds(par,size,y0,y1,alpha,sp,ppm,px,salt){
+  const base=(cam+drift)*par,u0=base-px/ppm,u1=base+(FW-px)/ppm;
+  for(let k=Math.floor(u0/sp)-2;k<=Math.ceil(u1/sp)+2;k++){if(hash(k*7.3+salt)>.62)continue;const cu=k*sp+hash(k+salt)*sp;const x=px+(cu-base)*ppm;puff(x,lerp(y0,y1,hash(k*3.1+salt)),size*(.7+hash(k*1.7+salt)*.7),alpha)}
+}
+function plane(x,y,s,tilt){
+  fc.save();fc.translate(x,y);fc.rotate(tilt);fc.scale(s/100,s/100);
+  fc.fillStyle='#1d3b7d';fc.beginPath();fc.moveTo(-30,-1);fc.lineTo(-37,-27);fc.lineTo(-47,-27);fc.lineTo(-50,-2);fc.fill();          // tail fin
+  fc.fillStyle='#ffd23f';fc.fillRect(-46,-25,7,4);
+  fc.fillStyle='#c9d5f2';fc.beginPath();fc.ellipse(-40,1,12,2.6,0,0,7);fc.fill();                                                  // stabilizer
+  fc.fillStyle='#aebde3';fc.beginPath();fc.ellipse(4,-2,22,2.4,0,0,7);fc.fill();                                                    // far wing
+  fc.fillStyle='#eef3ff';fc.beginPath();fc.moveTo(-50,-4);fc.quadraticCurveTo(-20,-11,30,-10);fc.quadraticCurveTo(52,-9,54,0);fc.quadraticCurveTo(52,9,30,9);fc.lineTo(-42,5);fc.closePath();fc.fill(); // fuselage
+  fc.fillStyle='rgba(10,31,85,.13)';fc.beginPath();fc.moveTo(-42,5);fc.lineTo(30,9);fc.quadraticCurveTo(50,8,54,0);fc.lineTo(-48,0);fc.fill();
+  fc.fillStyle='#ffd23f';fc.fillRect(-40,-1.5,70,2.6);                                                                                // stripe
+  fc.fillStyle='#0a1f55';for(let i=-30;i<24;i+=7)fc.fillRect(i,-6,3,2.4);                                                             // windows
+  fc.fillStyle='#16306e';fc.beginPath();fc.moveTo(30,-10);fc.quadraticCurveTo(42,-10,47,-4);fc.lineTo(33,-4);fc.closePath();fc.fill();// cockpit
+  fc.fillStyle='rgba(255,255,255,.55)';fc.fillRect(36,-8.5,5,1.6);
+  fc.fillStyle='#bfe2ff';fc.beginPath();fc.arc(52,0,3.2,0,7);fc.fill();                                                               // nose glass
+  fc.fillStyle='#0a1f55';fc.beginPath();fc.arc(-16,0,6,0,7);fc.fill();fc.strokeStyle='#fff';fc.lineWidth=1.8;fc.beginPath();fc.moveTo(-19,-3);fc.lineTo(-13,3);fc.moveTo(-13,-3);fc.lineTo(-19,3);fc.stroke(); // X roundel
+  fc.fillStyle='#d4ddf4';fc.beginPath();fc.ellipse(2,5,27,3.2,0,0,7);fc.fill();                                                       // near wing
+  fc.fillStyle='#e3e9fa';fc.beginPath();fc.roundRect?fc.roundRect(6,3,20,8,4):fc.rect(6,3,20,8);fc.fill();                             // engine
+  fc.fillStyle='rgba(255,255,255,.35)';fc.beginPath();fc.ellipse(28,7,2.2,14,0,0,7);fc.fill();                                         // prop disc
+  const c=Math.cos(prop)*14;fc.strokeStyle='#0a1f55';fc.lineWidth=2.2;fc.beginPath();fc.moveTo(28,7-c);fc.lineTo(28,7+c);fc.stroke();
+  fc.restore();
+}
+function landmark(x,gy,s,passed){
+  fc.fillStyle='#0b2257';
+  if(s.m===0){fc.fillRect(x-30,gy-22,44,22);fc.beginPath();fc.moveTo(x-34,gy-22);fc.lineTo(x-8,gy-36);fc.lineTo(x+18,gy-22);fc.fill();fc.strokeStyle='#ffd23f';fc.lineWidth=3;fc.beginPath();fc.moveTo(x-14,gy-17);fc.lineTo(x-2,gy-5);fc.moveTo(x-2,gy-17);fc.lineTo(x-14,gy-5);fc.stroke()}
+  else if(s.m===GOAL){fc.beginPath();fc.arc(x,gy-26,20,Math.PI,0);fc.fill();fc.fillRect(x-26,gy-26,52,26);fc.fillRect(x-2,gy-56,4,12);circ(x,gy-46,4)}
+  else{fc.fillRect(x-1.5,gy-46,3,46)}
+  fc.fillStyle=passed?'#ffd23f':'#fff';fc.beginPath();fc.moveTo(x+1.5,gy-46);fc.lineTo(x+20,gy-41);fc.lineTo(x+1.5,gy-36);fc.fill();
+  fc.font='600 13px Archivo,sans-serif';const w=fc.measureText(s.n).width+14;
+  fc.fillStyle='rgba(255,255,255,.92)';fc.beginPath();fc.roundRect?fc.roundRect(x-w/2,gy-76,w,22,11):fc.rect(x-w/2,gy-76,w,22);fc.fill();
+  fc.fillStyle='#0a1f55';fc.textAlign='center';fc.fillText(s.n,x,gy-60);
+}
+function drawFlight(dt){
+  const W=FW,H=FH;if(!W||!H)return;fc.setTransform(dpr,0,0,dpr,0,0);
+  const ppm=Math.max(2,W/290),px=W*.3,gy=H*.82,t=Math.min(1,cam/GOAL),speed=target-cam;
+  const [top,bot]=skyAt(t);const g=fc.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bot);fc.fillStyle=g;fc.fillRect(0,0,W,H);
+  if(t>.55){fc.fillStyle=`rgba(255,255,255,${Math.min(1,(t-.55)*3)*.85})`;for(let i=0;i<60;i++)fc.fillRect(hash(i)*W,hash(i+99)*H*.6,1.6,1.6)}
+  if(t<.72){fc.fillStyle=`rgba(255,238,180,${Math.min(1,(.72-t)*7)})`;circ(W*.84,lerp(H*.24,H*.74,Math.min(1,t/.66)),H*.085)}
+  if(t>.62){fc.fillStyle=`rgba(236,242,255,${Math.min(1,(t-.62)*5)})`;circ(W*.72,H*.2,H*.06);fc.fillStyle=top;circ(W*.72+H*.025,H*.19,H*.052)}
+  clouds(.25,H*.16,H*.12,H*.42,.28-.12*t,70,ppm,px,1);
+  // far hills
+  fc.fillStyle=`rgba(11,34,87,${.35+.2*t})`;fc.beginPath();fc.moveTo(0,H);
+  for(let x=0;x<=W+6;x+=6){const m=cam+(x-px)/ppm,u=cam*.4+(x-px)/ppm;fc.lineTo(x,gy-6-land(m)*(16+Math.sin(u*.045)*12+Math.sin(u*.011+2)*14))}
+  fc.lineTo(W,H);fc.fill();
+  clouds(.6,H*.2,H*.1,H*.5,.55-.2*t,55,ppm,px,2);
+  // contrail
+  const len=Math.min(W*.3,60+Math.abs(speed)*.9);const pw=Math.max(110,Math.min(190,W*.17));const bob=calm?0:Math.sin(performance.now()/600)*3;const py=H*.4+bob;
+  const cg=fc.createLinearGradient(px-pw*.1-len,0,px-pw*.1,0);cg.addColorStop(0,'rgba(255,255,255,0)');cg.addColorStop(1,'rgba(255,255,255,.75)');
+  fc.strokeStyle=cg;fc.lineWidth=3;fc.beginPath();fc.moveTo(px-pw*.1-len,py+pw*.06);fc.lineTo(px-pw*.1,py+pw*.06);fc.moveTo(px-pw*.45-len*.8,py-pw*.02);fc.lineTo(px-pw*.45,py-pw*.02);fc.stroke();
+  // near ground / ocean
+  fc.fillStyle='#123f86';fc.fillRect(0,gy+3,W,H);
+  fc.beginPath();fc.moveTo(0,H+2);for(let x=0;x<=W+4;x+=4){const m=cam+(x-px)/ppm,L=land(m);fc.lineTo(x,gy+(1-L)*(H*.25)-L*(Math.sin(m*.08)*5+Math.sin(m*.023)*8))}fc.lineTo(W,H+2);
+  fc.fillStyle='#0b2257';fc.fill();
+  const m0=cam-px/ppm,m1=cam+(W-px)/ppm;
+  fc.fillStyle='rgba(255,255,255,.35)';for(let k=Math.floor(m0/4);k<=m1/4;k++){const m=k*4;if(land(m)<.2&&hash(k)<.5){const x=px+(m-cam)*ppm;fc.fillRect(x,gy+14+hash(k+3)*(H-gy-18),10+hash(k+1)*14,1.5)}}
+  for(let k=Math.floor(m0/3);k<=m1/3;k++){const m=k*3+hash(k)*2,L=land(m);if(L<1)continue;const x=px+(m-cam)*ppm,y=gy-(Math.sin(m*.08)*5+Math.sin(m*.023)*8);const h=hash(k*2.3);fc.fillStyle='#0b2257';
+    if(h<.35){fc.beginPath();fc.moveTo(x-6,y+2);fc.lineTo(x,y-16-h*14);fc.lineTo(x+6,y+2);fc.fill()}else if(h>.93){fc.fillRect(x-8,y-10,16,12);fc.beginPath();fc.moveTo(x-10,y-10);fc.lineTo(x,y-18);fc.lineTo(x+10,y-10);fc.fill()}}
+  for(let k=Math.floor(m0/70);k<=m1/70;k++){const m=k*70+hash(k)*50;if(land(m)>0||hash(k+8)>.5)continue;const x=px+(m-cam)*ppm;fc.fillStyle='#0b2257';fc.fillRect(x-14,gy+4,28,6);fc.fillRect(x-4,gy-4,8,8)}
+  for(const s of STOPS){const x=px+(s.m-cam)*ppm;if(x<-120||x>W+120)continue;landmark(x,gy-(s.m?0:0),s,cam>=s.m-.5)}
+  plane(px,py,pw,calm?0:-Math.min(.09,Math.max(0,speed)/5000));
+  clouds(1.5,H*.34,H*.55,H*.95,.5-.2*t,95,ppm,px,3);
+  floaters=floaters.filter(f=>(f.life-=dt)>0);
+  for(const f of floaters){const k=1-f.life/1.8;fc.globalAlpha=Math.min(1,f.life*1.5);fc.font=`400 ${Math.round(Math.min(34,H*.12))}px Graduate,serif`;fc.textAlign='center';fc.fillStyle=f.g?'#ffd23f':'#fff';fc.strokeStyle='rgba(7,20,60,.6)';fc.lineWidth=4;const tx=px+pw*.15,ty=py-pw*.32-k*36;fc.strokeText(f.t,tx,ty);fc.fillText(f.t,tx,ty);fc.globalAlpha=1}
+}
+const routeEl=$('#route');
+routeEl.innerHTML='<i class="ln"></i><i class="ln done" id="rt-done"></i>'+STOPS.map(s=>{const p=s.m/GOAL*100;return`<span class="st" data-m="${s.m}" style="left:${p}%"></span>`+(s.lb?`<span class="lb${s.m===0?' l0':s.m===GOAL?' l1':''}" style="left:${p}%">${esc(s.n)}</span>`:'')}).join('')+'<span class="me" id="rt-me"></span>';
+const stEls=[...routeEl.querySelectorAll('.st')];let hudShown=-1;
+function hud(){const c=Math.round(cam);if(c===hudShown)return;hudShown=c;$('#h-mi').textContent=fmt(c);const p=Math.min(100,c/GOAL*100);$('#rt-done').style.width=p+'%';$('#rt-me').style.left=p+'%';stEls.forEach(e=>e.classList.toggle('pass',c>=+e.dataset.m));
+  const nx=STOPS.find(s=>s.m>c);$('#h-next').textContent=nx?`Next stop: ${nx.n} in ${fmt(nx.m-c)} mi`:'You made it to Rome!'}
+function whereText(mi){const past=[...STOPS].reverse().find(s=>s.m<=mi),nx=STOPS.find(s=>s.m>mi);if(!nx)return'Perfect mission: you flew all the way to Rome.';if(mi<=0)return"Your bomber never left Finneytown.";const over=mi>OCEAN[0]&&mi<OCEAN[1]?' You ran out of fuel over the Atlantic.':'';return`You made it past ${past.n}, ${fmt(nx.m-mi)} miles short of ${nx.n}.${over}`}
+function flightLoop(now){const dt=Math.min(.05,(now-lastF)/1000);lastF=now;
+  const gap=target-cam;if(Math.abs(gap)>.5){const sp=Math.max(60,Math.abs(gap)*1.5);cam+=Math.sign(gap)*Math.min(Math.abs(gap),sp*dt)}else cam=target;
+  drift+=dt*(calm?0:5);prop+=dt*(40+Math.abs(gap)*.2);
+  if(!$('#flight').hidden){drawFlight(dt);hud()}requestAnimationFrame(flightLoop)}
+requestAnimationFrame(flightLoop);
+
+/* ---------- state ---------- */
+let db=null,user=null,uid=null,sample=null,canWrite=true;
+let puzzles={},puzzlesLive=false,players={},playersLive=false,myDays={},myLoaded=false;
+let P=null,Pmeta={bonus:true,num:0},day=null,idx=0,tStart=0,raf=0,lastTick=-1,answering=false;
+
+/* ---------- views ---------- */
+const VIEWS=['start','play','done','make'];
+function show(v){VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$('#flight').hidden=v==='make';$('#nav-play').setAttribute('aria-current',v!=='make');$('#nav-make').setAttribute('aria-current',v==='make');if(v==='make'&&location.hash!=='#make')history.replaceState(null,'','#make');if(v!=='make'&&location.hash==='#make')history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}
+$('#ladder').innerHTML=TIERS.map(t=>`<div class="rung"><div><b>${t.name}</b><small>${t.rule}</small></div><div class="bar b-${t.id}" style="width:${Math.max(22,t.pts)}%">${fmt(t.pts*MPP)} mi</div></div>`).join('');
+$('#pips').innerHTML=Array.from({length:N},()=>'<span class="pip"></span>').join('');
+
+/* ---------- puzzle selection ---------- */
+function pickPuzzle(){
+  const raw=puzzles[TODAY];
+  const ok=raw&&Array.isArray(raw.prompts)&&raw.prompts.filter(p=>p&&p.q).length>=1;
+  const src=ok?raw:BONUS;
+  P=src.prompts.filter(p=>p&&p.q).slice(0,N).map(build);
+  const keys=Object.keys(puzzles).filter(k=>k<=TODAY).sort();
+  Pmeta={bonus:!ok,num:ok?keys.indexOf(TODAY)+1:0,sig:P[0].q};
+}
+function myDay(){
+  const fromDb=myDays[TODAY],local=lsGet()[TODAY];
+  const good=d=>d&&d.sig===Pmeta.sig?d:null;
+  const a=good(fromDb),b=good(local);
+  if(a&&b)return (b.k||[]).length>(a.k||[]).length?b:a;
+  return a||b||null;
+}
+function refreshStart(){
+  if(!P)return;
+  const head=Pmeta.bonus?`${pretty(TODAY)} · Bonus set`:`${pretty(TODAY)} · No. ${Pmeta.num}`;
+  $('#s-date').textContent=head;
+  const d=myDay(),n=d?(d.k||[]).length:0;
+  const go=$('#s-go');go.disabled=false;
+  go.textContent=n>=N?'See my results':n?`Resume (prompt ${n+1})`:'Take off';
+  if($('#v-start').hidden===false)setFlight(d?d.p.reduce((a,b)=>a+b,0)*MPP:0,true);
+  $('#s-status').textContent=Pmeta.bonus&&puzzlesLive?'No new prompts posted today, so here is a bonus set.':'';
+}
+let ready=false;
+function becomeReady(){if(ready)return;ready=true;pickPuzzle();refreshStart()}
+/* Answers already given are checked again against the current lists, so a fixed or longer list counts for everyone who already played. */
+function recheck(d){
+  if(!d||!P||d.sig!==Pmeta.sig)return false;let ch=false;
+  (d.r||[]).forEach((raw,i)=>{if(!raw||!P[i])return;const m=match(raw,P[i]);if(!m)return;const pts=tier(m.t).pts;
+    if(d.t[i]!==m.t||d.k[i]!==m.k){d.k[i]=m.k;d.c[i]=m.c;d.t[i]=m.t;d.p[i]=pts;ch=true}});
+  if(ch&&d.k.length>=N)d.tot=d.p.reduce((a,b)=>a+b,0);return ch;
+}
+function livePuzzle(){
+  if(!ready)return;const old=Pmeta.sig,oldP=P;pickPuzzle();
+  const playing=!$('#v-play').hidden;
+  if(playing&&Pmeta.sig!==old){P=oldP;Pmeta.sig=old;return}
+  if(day&&recheck(day)){save();if(playing)$('#p-score').textContent=`${day.p.reduce((a,b)=>a+b,0)} pts`}
+  if(!$('#v-start').hidden)refreshStart();
+  if(!$('#v-done').hidden&&day)finish(true);
+}
+
+/* ---------- scoring ---------- */
+function others(i){
+  const out=[];for(const [id,days] of Object.entries(players)){if(id===uid)continue;const d=days&&days[TODAY];if(d&&d.sig===Pmeta.sig&&d.k&&d.k[i])out.push({k:d.k[i],c:d.c[i]})}return out;
+}
+function score(i,m){
+  const o=others(i),n=o.length;
+  return{t:m.t,n,same:o.filter(x=>x.k===m.k).length};
+}
+
+/* ---------- play ---------- */
+function begin(){
+  day=myDay()||{sig:Pmeta.sig,k:[],c:[],r:[],t:[],p:[]};
+  day={...day,k:[...day.k],c:[...day.c],r:[...(day.r||[])],t:[...day.t],p:[...day.p]};
+  if(recheck(day))save();
+  if(day.k.length>=N)return finish();
+  idx=day.k.length;show('play');ask();
+}
+function ask(){
+  const pip=document.querySelectorAll('.pip');pip.forEach((e,i)=>e.classList.toggle('on',i<idx));
+  $('#p-num').textContent=`Prompt ${idx+1} of ${N}`;
+  const sofar=day.p.reduce((a,b)=>a+b,0);$('#p-score').textContent=`${sofar} pts`;setFlight(sofar*MPP);
+  $('#p-q').textContent=P[idx].q;
+  $('#p-ask').hidden=false;$('#p-rev').hidden=true;$('#p-hint').textContent='';
+  const inp=$('#p-in');inp.value='';inp.disabled=false;inp.focus({preventScroll:true});
+  answering=true;tStart=performance.now();lastTick=-1;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+}
+function tick(now){
+  if(!answering)return;
+  const left=SECONDS-(now-tStart)/1000;
+  $('#tbar').style.transform=`scaleX(${Math.max(0,left/SECONDS)})`;
+  $('#timer').classList.toggle('low',left<5);
+  const s=Math.ceil(left);if(left<5&&s!==lastTick&&s>0){lastTick=s;tone(880,.05,'square',.05)}
+  if(left<=0)return record(null);
+  raf=requestAnimationFrame(tick);
+}
+$('#p-form').addEventListener('submit',e=>{
+  e.preventDefault();if(!answering)return;
+  const raw=$('#p-in').value.trim();if(!raw)return;
+  const m=match(raw,P[idx]);
+  if(!m){const h=$('#p-hint');h.textContent=`"${raw}" isn't on the list. Try another.`;const f=$('#p-in');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');tone(140,.15,'sawtooth',.06);f.select();return}
+  record(m,raw);
+});
+function record(m,raw=''){
+  answering=false;cancelAnimationFrame(raf);$('#p-in').disabled=true;
+  let res;
+  if(m){res=score(idx,m);day.k.push(m.k);day.c.push(m.c);day.r.push(raw.slice(0,60));day.t.push(res.t);day.p.push(tier(res.t).pts)}
+  else{res={t:'miss',n:others(idx).length,same:0,early:false};day.k.push('');day.c.push('');day.r.push('');day.t.push('miss');day.p.push(0)}
+  if(day.k.length>=N)day.tot=day.p.reduce((a,b)=>a+b,0);
+  const gain=day.p[day.p.length-1]*MPP;setFlight(day.p.reduce((a,b)=>a+b,0)*MPP);flyBy(gain);$('#p-score').textContent=`${day.p.reduce((a,b)=>a+b,0)} pts`;
+  save();
+  reveal(m,res);
+}
+function reveal(m,res){
+  const T=tier(res.t);
+  $('#p-ask').hidden=true;$('#p-rev').hidden=false;
+  const chip=$('#r-chip');chip.className='chip t-'+T.id;chip.textContent=T.name;
+  $('#r-ans').textContent=m?m.c:'No answer';
+  const goal=T.pts*MPP,el=$('#r-pts');const t0=performance.now();$('#r-sub').textContent=`${T.pts} points`;
+  const count=now=>{const k=Math.min(1,(now-t0)/1400);el.textContent='+'+fmt(goal*(1-(1-k)**3))+' mi';if(k<1)requestAnimationFrame(count)};requestAnimationFrame(count);
+  $('#r-why').textContent=!m?'The clock ran out, so your bomber stalled.':(m.listed?`That's a ${T.name} answer on the prompt writer's list.`:`Not on the prompt writer's list, so it counts as ${T.name}.`)+(res.n?` ${res.same?`${res.same} of ${res.n}`:`None of the ${res.n}`} other players said it too.`:'');
+  // top answers
+  const counts=new Map();const all=others(idx);if(m)all.push({k:m.k,c:m.c});
+  all.forEach(x=>{const e=counts.get(x.k)||{c:x.c,n:0};e.n++;counts.set(x.k,e)});
+  const tot=all.length||1;const list=[...counts.entries()].sort((a,b)=>b[1].n-a[1].n).slice(0,6);
+  if(m&&!list.some(([k])=>k===m.k))list.push([m.k,counts.get(m.k)]);
+  $('#r-top').innerHTML=list.length?list.map(([k,e])=>{const pc=Math.round(e.n/tot*100);return`<li class="${m&&k===m.k?'me':''}"><div class="fill"><i style="width:${pc}%"></i><span>${esc(e.c)}</span></div><em>${pc}%</em></li>`}).join(''):'<li class="muted">No answers yet.</li>';
+  chord(T.id);
+  if(T.id==='hof')burst(120,['#ffd23f','#ffffff','#2f6bff']);else if(T.id==='sr')burst(50,['#ffffff','#2f6bff']);
+  $('#r-next').textContent=idx+1>=N?'See my results':'Next prompt';
+  $('#r-next').focus({preventScroll:true});scrollTo({top:0,behavior:calm?'auto':'smooth'});
+}
+$('#r-next').addEventListener('click',()=>{idx++;if(idx>=N)finish();else ask()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#v-play').hidden&&!$('#p-rev').hidden&&document.activeElement!==$('#r-next')){e.preventDefault();$('#r-next').click()}});
+
+/* ---------- results ---------- */
+function finish(quiet){
+  show('done');
+  const tot=day.p.reduce((a,b)=>a+b,0);
+  $('#d-date').textContent=Pmeta.bonus?`${pretty(TODAY)} · Bonus set`:`${pretty(TODAY)} · No. ${Pmeta.num}`;
+  $('#d-score').textContent=fmt(tot*MPP);$('#d-pts').textContent=`${tot} of 700 points`;$('#d-where').textContent=whereText(tot*MPP);setFlight(tot*MPP,true);
+  $('#d-sq').textContent=day.t.map(t=>tier(t).sq).join('');
+  $('#d-rows').innerHTML=P.map((p,i)=>`<tr><td>${esc(p.q)}</td><td>${esc(day.c[i]||'—')}</td><td><span class="chip t-${esc(day.t[i]||'miss')}">${tier(day.t[i]).name} · ${day.p[i]||0}</span></td></tr>`).join('');
+  if(tot>=500&&!quiet)burst(140,['#ffd23f','#ffffff','#2f6bff']);
+  board();
+}
+$('#d-copy').addEventListener('click',async()=>{
+  const tot=day.p.reduce((a,b)=>a+b,0);
+  const txt=`Xillion · St. X ${Pmeta.bonus?'bonus':'No. '+Pmeta.num}\n✈️ ${fmt(tot*MPP)} miles (${tot}/700)\n${day.t.map(t=>tier(t).sq).join('')}`;
+  try{await navigator.clipboard.writeText(txt);$('#d-copied').textContent='Copied.'}catch{$('#d-copied').textContent=txt}
+});
+async function board(){
+  if($('#v-done').hidden)return;
+  const rows=Object.entries(players).map(([id,days])=>[id,days&&days[TODAY]]).filter(([,d])=>d&&d.sig===Pmeta.sig&&(d.k||[]).length>=N).map(([id,d])=>({id,tot:d.p.reduce((a,b)=>a+b,0),t:d.t}));
+  if(uid&&day&&day.k.length>=N&&!rows.some(r=>r.id===uid))rows.push({id:uid,tot:day.p.reduce((a,b)=>a+b,0),t:day.t});
+  rows.sort((a,b)=>b.tot-a.tot);
+  let names={};try{if(user&&rows.length)names=await user.profiles(rows.map(r=>r.id))||{}}catch{}
+  $('#lb').innerHTML=rows.length?rows.slice(0,25).map((r,i)=>`<tr class="${r.id===uid?'me':''}"><td class="n">${i+1}</td><td>${esc(r.id===uid?'You':(names[r.id]&&names[r.id].name)||'Someone')}</td><td class="sq">${r.t.map(t=>tier(t).sq).join('')}</td><td class="n">${fmt(r.tot*MPP)} mi</td></tr>`).join(''):'<tr><td>Nobody has finished today yet.</td></tr>';
+  $('#lb-note').textContent=!db?"The shared leaderboard isn't reachable right now; your score is saved on this device.":!canWrite?"Your score couldn't be added to the shared board: ask the game's owner to give you Contributor (or Editor) access.":'';
+}
+
+/* ---------- save ---------- */
+let chain=Promise.resolve();
+function save(){
+  const L=lsGet();L[TODAY]=day;for(const k of Object.keys(L))if(k<ymd(new Date(Date.now()-14*864e5)))delete L[k];lsSet(L);
+  if(!(db&&uid&&myLoaded&&canWrite))return;
+  const cut=ymd(new Date(Date.now()-200*864e5));
+  const days={};for(const [k,v] of Object.entries(myDays))if(k>=cut)days[k]=v;
+  days[TODAY]=JSON.parse(JSON.stringify(day));myDays=days;
+  chain=chain.then(()=>db.doc('plays/'+uid).set({days})).catch(e=>{if(e&&(e.code==='invalid_argument'||e.code==='not_granted'))canWrite=false});
+}
+
+/* ---------- data ---------- */
+const userP=(async()=>{try{user=await claude.use('user');if(!user)return null;uid=await user.id();const ed=await user.canEdit();if(ed)$('#nav-make').hidden=false;const cw=await user.can('data.write');if(cw===false)canWrite=false;if(location.hash==='#make'&&ed)openMaker();return uid}catch{return null}})();
+(async()=>{try{sample=await claude.use('sample');if(sample){$('#m-draft').hidden=false;renderCards()}}catch{}})();
+const loadTimer=setTimeout(()=>{becomeReady();if(!puzzlesLive)$('#s-status').textContent="Couldn't reach today's prompts yet, so here is a bonus set."},10000);
+(async()=>{
+  try{db=await claude.use('db')}catch{db=null}
+  if(!db){clearTimeout(loadTimer);becomeReady();return}
+  await userP;
+  db.collection('puzzles').onSnapshot(s=>{
+    puzzles={};s.docs.forEach(d=>{puzzles[d.id]=d.data()});
+    if(!s.metadata.fromCache){puzzlesLive=true}
+    if(puzzlesLive&&playersLive){clearTimeout(loadTimer);if(!ready)becomeReady();else livePuzzle()}
+    renderDays();if(mDate&&!mDirty)fillCards(mDate);
+  },()=>{clearTimeout(loadTimer);becomeReady()});
+  db.collection('plays').onSnapshot(s=>{
+    players={};s.docs.forEach(d=>{const v=d.data();players[d.id]=v&&v.days||{}});
+    if(!s.metadata.fromCache){playersLive=true;if(!myLoaded&&uid){myDays={...(players[uid]||{})};myLoaded=true;
+      const loc=lsGet()[TODAY],rem=myDays[TODAY];if(loc&&(!rem||(loc.k||[]).length>(rem.k||[]).length)&&loc.sig===(P&&Pmeta.sig)){day=loc;save()}}}
+    if(puzzlesLive&&playersLive){clearTimeout(loadTimer);if(!ready||$('#v-start').hidden===false){ready=false;becomeReady()}}
+    board();
+  },()=>{clearTimeout(loadTimer);becomeReady()});
+})();
+
+$('#s-go').addEventListener('click',()=>{tone(660,.08);begin()});
+$('#nav-play').addEventListener('click',()=>{show('start');refreshStart()});
+$('#nav-make').addEventListener('click',openMaker);
+addEventListener('hashchange',()=>{if(location.hash==='#make'&&!$('#nav-make').hidden)openMaker()});
+
+/* ---------- maker ---------- */
+let mDate=null;
+function nextOpenDay(){const d=new Date();for(let i=0;i<60;i++){const k=ymd(d);if(!puzzles[k])return k;d.setDate(d.getDate()+1)}return TODAY}
+function openMaker(){if(answering)return;show('make');if(!mDate)loadDay(nextOpenDay());renderDays()}
+function renderDays(){
+  const box=$('#m-days');if(!box)return;const d=new Date();d.setDate(d.getDate()-2);let h='';
+  for(let i=0;i<16;i++){const k=ymd(d);h+=`<button data-k="${k}" class="${puzzles[k]?'has':''} ${k===mDate?'sel':''}">${pretty(k,{weekday:'short'})}<small>${pretty(k,{month:'short',day:'numeric'})}${puzzles[k]?' · ready':''}</small></button>`;d.setDate(d.getDate()+1)}
+  box.innerHTML=h;
+}
+$('#m-days').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)loadDay(b.dataset.k)});
+$('#m-date').addEventListener('change',e=>{if(e.target.value)loadDay(e.target.value)});
+let cards=[],mDirty=false;
+function blank(){return Array.from({length:N},()=>({q:'',fr:'',so:'',jr:'',sr:'',hof:'',open:false,must:''}))}
+const toCard=x=>({q:String(x&&x.q||''),...toTiers(x),open:!!(x&&x.open),must:String(x&&x.must||'')});
+function fillCards(k){
+  const p=puzzles[k];mDirty=false;
+  cards=blank();if(p&&Array.isArray(p.prompts))p.prompts.slice(0,N).forEach((x,i)=>{cards[i]=toCard(x)});
+  $('#m-theme').value=p&&p.theme?String(p.theme):'';
+  renderCards();
+}
+function loadDay(k){
+  mDate=k;$('#m-date').value=k;
+  const p=puzzles[k];fillCards(k);renderDays();
+  $('#m-status').textContent=p?`Editing the saved set for ${pretty(k)}.`:`${pretty(k)} has no prompts yet.`;
+}
+function renderCards(){
+  if(!cards.length)return;
+  $('#m-cards').innerHTML=cards.map((c,i)=>`<section class="pc"><header><h3>Prompt ${i+1}</h3><button data-bal="${i}" title="Keep the order, then give Freshman the most answers and each rarer tier fewer">Balance tiers</button>${sample?`<button data-redo="${i}">Redo with Claude</button>`:''}</header>
+  <p class="cnt" id="cnt${i}"></p>
+  <label>Prompt<input data-f="q" data-i="${i}" value="${esc(c.q)}" placeholder="Name a ..."></label>
+  ${[...TIERS].reverse().map(T=>`<label class="tl"><span><span class="chip t-${T.id}">${T.name}</span> ${fmt(T.pts*MPP)} mi${T.id==='hof'?' · only 1 or 2 answers':''}</span><textarea data-f="${T.id}" data-i="${i}" rows="${T.id==='fr'?1:2}">${esc(c[T.id])}</textarea></label>`).join('')}
+  <label class="chk"><input type="checkbox" data-f="open" data-i="${i}" ${c.open?'checked':''}>Accept any answer, even ones not on a list (scores as Junior)</label>
+  <label>Every answer must contain (optional)<input data-f="must" data-i="${i}" value="${esc(c.must||'')}" placeholder="e.g. x, or ^ex for starts with ex"></label></section>`).join('');
+  cards.forEach((c,i)=>showCount(i));
+}
+function showCount(i){const el=$('#cnt'+i);if(!el)return;const n=tierCounts(cards[i]),ok=!n.some(Boolean)||isPyramid(n);
+  el.className='cnt'+(ok?'':' warn');el.textContent=`Answers per tier, Freshman to Hall of Fame: ${n.join(' · ')}${ok?'':'. Tip: rarer tiers usually have fewer answers (Balance tiers can do this).'}`}
+$('#m-theme').addEventListener('input',()=>{mDirty=true});
+$('#m-cards').addEventListener('input',e=>{const t=e.target,i=+t.dataset.i,f=t.dataset.f;if(!f)return;mDirty=true;cards[i][f]=t.type==='checkbox'?t.checked:t.value;if(TIER_IDS.includes(f))showCount(i)});
+$('#m-cards').addEventListener('click',e=>{const b=e.target.closest('[data-redo]');if(b)draft(+b.dataset.redo,b);
+  const g=e.target.closest('[data-bal]');if(g){const i=+g.dataset.bal,c=cards[i];Object.assign(c,pyramid(['fr','so','jr','sr'].flatMap(t=>splitList(c[t])),c.hof));mDirty=true;renderCards();$('#m-status').textContent=`Prompt ${i+1} balanced (not saved yet).`}});
+function collect(){return{theme:$('#m-theme').value.trim(),prompts:cards.map(c=>({q:c.q.trim(),tiers:Object.fromEntries(TIER_IDS.map(t=>[t,splitList(c[t])])),open:!!c.open,must:String(c.must||'').trim()})),at:Date.now()}}
+$('#m-save').addEventListener('click',async()=>{
+  const p=collect(),st=$('#m-status');
+  const bad=p.prompts.findIndex(x=>!x.q||(!x.open&&!TIER_IDS.some(t=>x.tiers[t].length)));
+  const many=p.prompts.findIndex(x=>x.tiers.hof.length>2);
+  if(bad<0&&many>=0){st.textContent=`Prompt ${many+1} has ${p.prompts[many].tiers.hof.length} Hall of Fame answers. Keep it to 1 or 2 so it stays really rare.`;return}
+  if(bad>=0){st.textContent=`Prompt ${bad+1} needs a question and some answers (or tick "accept any answer").`;return}
+  if(!db){st.textContent="The shared store isn't reachable here. Use Copy this day below and paste the JSON to Claude in chat to post it.";return}
+  st.textContent='Saving…';
+  try{await db.doc('puzzles/'+mDate).set(p);mDirty=false;st.textContent=`Saved. ${pretty(mDate)} is ready.`;tone(784,.12);tone(1047,.18,'triangle',.1,.08)}
+  catch(e){st.textContent=e&&e.code==='invalid_argument'?"You don't have permission to save prompts on this page.":"Couldn't save just now. Try again in a moment."}
+});
+$('#m-clear').addEventListener('click',()=>{cards=blank();mDirty=true;renderCards();$('#m-status').textContent='Cleared (not saved).'});
+let delArm=0;
+$('#m-del').addEventListener('click',async()=>{
+  const st=$('#m-status');if(!puzzles[mDate]){st.textContent='Nothing saved for this day.';return}
+  if(Date.now()-delArm>4000){delArm=Date.now();st.textContent=`Press Delete again to remove ${pretty(mDate)}'s prompts.`;return}
+  try{await db.doc('puzzles/'+mDate).delete();st.textContent='Deleted.';cards=blank();renderCards()}catch{st.textContent="Couldn't delete just now."}
+});
+$('#m-copy').addEventListener('click',async()=>{const t=JSON.stringify(collect(),null,1);$('#m-json').value=t;try{await navigator.clipboard.writeText(t);$('#m-status').textContent='Copied.'}catch{$('#m-status').textContent='Select the text above and copy it.'}});
+$('#m-paste').addEventListener('click',()=>{
+  try{const j=JSON.parse($('#m-json').value);const arr=Array.isArray(j)?j:j.prompts;if(!Array.isArray(arr))throw 0;
+    cards=blank();arr.slice(0,N).forEach((x,i)=>{cards[i]=toCard(x)});
+    if(j.theme)$('#m-theme').value=String(j.theme);mDirty=true;renderCards();$('#m-status').textContent='Loaded. Check it over, then Save this day.'}
+  catch{$('#m-status').textContent="That doesn't look like a prompt set. It should have a prompts list."}
+});
+async function draft(which,btn){
+  if(!sample)return;const st=$('#m-status');const b=btn||$('#m-draft');const label=b.textContent;b.disabled=true;b.textContent='Drafting…';
+  const count=which==null?N:1;
+  const theme=$('#m-theme').value.trim();
+  const used=[...new Set([...Object.values(puzzles).flatMap(p=>(p.prompts||[]).map(x=>x.q)),...cards.map(c=>c.q)])].filter(Boolean).slice(-90);
+  const ask=`Write ${count} new prompt${count>1?'s':''} for "Xillion", a daily trivia game played by students at St. Xavier High School (St. X) in Cincinnati, Ohio: a Jesuit Catholic high school whose teams are the Bombers and play in the Greater Catholic League (GCL) South against Elder, Moeller and La Salle. Each prompt asks the player to name one thing in a category, like "Name a fast food chain". Players earn more points for correct answers few others give, so each category must have many correct answers (at least 40) while staying easy for a teenager to understand. Every prompt must connect to St. X life. ${count>1?'Mix these across the set: Jesuit and Catholic faith (saints, prayers, Bible, Jesuit schools), Cincinnati (neighborhoods, food, landmarks), Cincinnati teams (Bengals, Reds, FC Cincinnati, Xavier, UC), GCL and Catholic-school sports, school classes and campus life, Ohio, the season, and word play with the letter X.':''} Keep it clean and school-appropriate. Use only widely known public facts: never invent the names of teachers, coaches, clubs, buildings or traditions at St. X. For word-play prompts (like words containing X) set "open":true and "must" to the letters every answer must contain (start it with ^ for starts-with, like "^ex"); otherwise leave open false and must empty. ${theme?`Theme for the day: ${theme}. `:''}Do not repeat or closely copy any of these existing prompts: ${JSON.stringify(used)}.
+Sort each prompt's correct answers into five fixed rarity tiers for a St. X student: "fr" (Freshman) the biggest tier, about 40% of the answers, the ones most students would say; "so" (Sophomore) about 30%; "jr" (Junior) about 20%; "sr" (Senior) about 10%, the rare ones; "hof" (Hall of Fame) exactly 1 or 2 answers. Each tier must have fewer answers than the tier before it, so rarer tiers are smaller; "hof" is the single deepest cut that almost nobody would ever think of, but that is still clearly correct. Every answer must be correct and appear in only one tier. Keep each answer short, with alternate spellings or nicknames of one answer joined by a slash, like "Chick-fil-A/Chickfila". Reply with JSON only, no other text: {"prompts":[{"q":"...","tiers":{"fr":["..."],"so":["..."],"jr":["..."],"sr":["..."],"hof":["..."]},"open":false,"must":""}]}`;
+  st.textContent=count>1?'Claude is drafting seven prompts…':`Claude is redrafting prompt ${which+1}…`;
+  try{
+    const out=await sample.json(ask,{modelTier:'default'});
+    const arr=out&&Array.isArray(out.prompts)?out.prompts:[];
+    if(!arr.length)throw{message:'empty'};
+    const conv=toCard;
+    if(which==null)arr.slice(0,N).forEach((x,i)=>cards[i]=conv(x));else cards[which]=conv(arr[0]);
+    mDirty=true;renderCards();st.textContent='Draft ready. Edit anything you like, then Save this day.';
+  }catch(e){st.textContent=e&&e.code==='not_granted'?'Claude drafting is turned off for this page.':e&&e.code==='rate_limited'?'Claude is busy. Try again in a minute.':"Claude couldn't draft that. Try again."}
+  b.disabled=false;b.textContent=label;
+}
+$('#m-draft').addEventListener('click',()=>draft(null));
+}
+</script>
+</body>
+</html>
