@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xillion</title>
+<title>Xillion · the daily St. X trivia game</title>
+<meta name="description" content="Xillion is a fan-made daily trivia game for St. X Bombers. Seven St. X prompts a day, 20 seconds each: the rarer your answer, the farther your bomber flies.">
+<meta property="og:title" content="Xillion · the daily St. X trivia game">
+<meta property="og:description" content="Seven St. X prompts a day. The rarer your answer, the farther your bomber flies.">
 <meta name="claude:search" content="Xillion, a fan-made daily trivia game for St. X Bombers where the rarest correct answer scores the most. Each day brings seven St. X themed prompts (Jesuit saints, Cincinnati food, Bengals, GCL schools, words with X) with a 20-second timer and a class-year ranking from Freshman to Hall of Fame. Blue varsity look with a bomber plane and Bombers lettering, plus a prompt maker for scheduling questions. A daily rarity trivia game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -434,7 +437,7 @@ requestAnimationFrame(flightLoop);
 
 /* ---------- state ---------- */
 let db=null,user=null,uid=null,sample=null,canWrite=true;
-let puzzles={},puzzlesLive=false,players={},playersLive=false,myDays={},myLoaded=false;
+let site=false,puzzles={},puzzlesLive=false,players={},playersLive=false,myDays={},myLoaded=false;
 let P=null,Pmeta={bonus:true,num:0},day=null,idx=0,tStart=0,raf=0,lastTick=-1,answering=false;
 
 /* ---------- views ---------- */
@@ -580,11 +583,12 @@ $('#d-copy').addEventListener('click',async()=>{
 async function board(){
   if($('#v-done').hidden)return;
   const rows=Object.entries(players).map(([id,days])=>[id,days&&days[TODAY]]).filter(([,d])=>d&&d.sig===Pmeta.sig&&(d.k||[]).length>=N).map(([id,d])=>({id,tot:d.p.reduce((a,b)=>a+b,0),t:d.t}));
-  if(uid&&day&&day.k.length>=N&&!rows.some(r=>r.id===uid))rows.push({id:uid,tot:day.p.reduce((a,b)=>a+b,0),t:day.t});
+  const me=uid||'me';
+  if(day&&day.k.length>=N&&!rows.some(r=>r.id===me))rows.push({id:me,tot:day.p.reduce((a,b)=>a+b,0),t:day.t});
   rows.sort((a,b)=>b.tot-a.tot);
   let names={};try{if(user&&rows.length)names=await user.profiles(rows.map(r=>r.id))||{}}catch{}
-  $('#lb').innerHTML=rows.length?rows.slice(0,25).map((r,i)=>`<tr class="${r.id===uid?'me':''}"><td class="n">${i+1}</td><td>${esc(r.id===uid?'You':(names[r.id]&&names[r.id].name)||'Someone')}</td><td class="sq">${r.t.map(t=>tier(t).sq).join('')}</td><td class="n">${fmt(r.tot*MPP)} mi</td></tr>`).join(''):'<tr><td>Nobody has finished today yet.</td></tr>';
-  $('#lb-note').textContent=!db?"The shared leaderboard isn't reachable right now; your score is saved on this device.":!canWrite?"Your score couldn't be added to the shared board: ask the game's owner to give you Contributor (or Editor) access.":'';
+  $('#lb').innerHTML=rows.length?rows.slice(0,25).map((r,i)=>`<tr class="${r.id===me?'me':''}"><td class="n">${i+1}</td><td>${esc(r.id===me?'You':(names[r.id]&&names[r.id].name)||'Someone')}</td><td class="sq">${r.t.map(t=>tier(t).sq).join('')}</td><td class="n">${fmt(r.tot*MPP)} mi</td></tr>`).join(''):'<tr><td>Nobody has finished today yet.</td></tr>';
+  $('#lb-note').textContent=site?"Your score is saved on this device. The website version has no shared leaderboard.":!db?"The shared leaderboard isn't reachable right now; your score is saved on this device.":!canWrite?"Your score couldn't be added to the shared board: ask the game's owner to give you Contributor (or Editor) access.":'';
 }
 
 /* ---------- save ---------- */
@@ -604,7 +608,10 @@ const userP=(async()=>{try{user=await claude.use('user');if(!user)return null;ui
 const loadTimer=setTimeout(()=>{becomeReady();if(!puzzlesLive)$('#s-status').textContent="Couldn't reach today's prompts yet, so here is a bonus set."},10000);
 (async()=>{
   try{db=await claude.use('db')}catch{db=null}
-  if(!db){clearTimeout(loadTimer);becomeReady();return}
+  if(!db){
+    /* Website version (GitHub Pages): read the daily prompts from prompts.json next to this page. */
+    try{const r=await fetch('prompts.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&typeof j==='object'&&!Array.isArray(j)){puzzles=j;puzzlesLive=true;site=true}}}catch{}
+    clearTimeout(loadTimer);becomeReady();return}
   await userP;
   db.collection('puzzles').onSnapshot(s=>{
     puzzles={};s.docs.forEach(d=>{puzzles[d.id]=d.data()});
