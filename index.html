@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xillion · the daily St. X trivia game</title>
-<meta name="claude:search" content="Xillion, a fan-made daily trivia game for St. X Bombers where the rarest correct answer scores the most. Each day brings seven St. X themed prompts with a 20-second timer, and every answer has a set rarity from Freshman to Hall of Fame that decides how far your bomber flies from Finneytown to Rome. Clean white page in St. X blue: today's game is a boarding pass from Finneytown to Rome, a red, white and blue bomber flies across an illustrated sky, and a Hall of Fame answer turns the screen red while the bomber loops trailing air-show smoke. Includes a prompt maker for scheduling questions. A daily rarity trivia game.">
+<meta name="claude:search" content="Xillion, a fan-made daily trivia game for St. X Bombers where the rarest correct answer scores the most. Each day brings seven St. X themed prompts with a 20-second timer, and every answer has a set rarity from Freshman to Hall of Fame that decides how far your bomber flies from Finneytown to Rome. Clean white page in St. X blue: today's game is a boarding pass from Finneytown to Rome, a silver B-17 style bomber with a blue St. X tail flies past city skylines while a countdown ticks from 20, and a Hall of Fame answer turns the screen red while the bomber loops trailing air-show smoke. Includes a prompt maker for scheduling questions. A daily rarity trivia game.">
 <meta name="description" content="Xillion is a fan-made daily trivia game for St. X Bombers. Seven St. X prompts a day, 20 seconds each: the rarer your answer, the farther your bomber flies.">
 <meta property="og:title" content="Xillion · the daily St. X trivia game">
 <meta property="og:description" content="Seven St. X prompts a day. The rarer your answer, the farther your bomber flies.">
@@ -61,17 +61,10 @@ main{flex:1;padding-bottom:64px}
 .hud{position:absolute;bottom:16px;left:0;right:0;color:#fff;pointer-events:none}
 .hud p{margin:0;font-weight:600;font-size:15px;display:flex;align-items:baseline;gap:8px;text-shadow:0 1px 8px rgba(5,15,45,.45)}
 .hud b{font:800 clamp(34px,5.5vw,52px)/1 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.02em}
+.hud .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.togo{text-align:end}.togo p{justify-content:flex-end}.togo b{font-size:clamp(22px,3vw,30px)!important}
 .hud small{display:block;font-size:14px;font-weight:500;opacity:.9;margin-top:2px;text-shadow:0 1px 8px rgba(5,15,45,.45)}
-.route{position:absolute;top:18px;left:0;right:0;height:36px;pointer-events:none}
-.route .in{position:relative;height:100%}
-.route .ln{position:absolute;left:0;right:0;top:5px;height:2px;background:rgba(255,255,255,.4)}
-.route .done{right:auto;width:0;background:#fff}
-.route .st{position:absolute;top:2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:rgba(255,255,255,.55)}
-.route .st.pass{background:#fff}
-.route .lb{position:absolute;top:16px;transform:translateX(-50%);font-size:12px;font-weight:600;color:#fff;white-space:nowrap;text-shadow:0 1px 6px rgba(5,15,45,.5)}
-.route .l0{transform:none}.route .l1{transform:translateX(-100%)}
-.route .me{position:absolute;top:-1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red);border:2.5px solid #fff}
-@media(max-width:600px){.route .lb:not(.l0):not(.l1){display:none}#flight{height:240px}.top .wrap{flex-wrap:nowrap}nav button{padding:0 12px;font-size:15px}.mark b{font-size:26px}}
+@media(max-width:600px){#flight{height:240px}.hud .togo b{font-size:22px}.top .wrap{flex-wrap:nowrap}nav button{padding:0 12px;font-size:15px}.mark b{font-size:26px}}
 /* start: today's boarding pass */
 .start{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-top:clamp(28px,4.5vw,52px);align-items:start}
 .pass{--stub:190px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);grid-template-rows:auto 1fr;background:light-dark(#fff,#131c33);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -26px light-dark(rgba(12,23,52,.35),rgba(0,0,0,.6))}
@@ -127,7 +120,12 @@ body.hof :focus-visible{outline-color:#fff}
 .pip.on{background:var(--blue2)}
 .ptop .kick:last-child{color:var(--ink);font-weight:700}
 .q{font:800 clamp(30px,5vw,50px)/1.06 Archivo,sans-serif;font-stretch:108%;letter-spacing:-.015em;margin:26px 0 22px;max-width:22ch;overflow-wrap:break-word}
-.timer{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-bottom:16px}
+.clock{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.timer{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.tnum{font:800 34px/1 Archivo,sans-serif;font-stretch:115%;min-width:2.2ch;text-align:end;color:var(--blue2)}
+.tnum::after{content:"s";font-size:.5em;font-weight:700;margin-left:2px;color:var(--mut)}
+.tnum.low{color:var(--red);animation:beat 1s steps(1) infinite}
+@keyframes beat{0%{transform:scale(1.12)}30%{transform:none}}
 .timer i{display:block;height:100%;width:100%;background:var(--blue2);transform-origin:left}
 .timer.low i{background:var(--red)}
 form.ans{display:flex;gap:10px;flex-wrap:wrap}
@@ -192,7 +190,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 @media(max-width:760px){.start,.reveal,.final,.board{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:7.6em minmax(0,1fr) 4.4em;gap:10px}.mark span{display:none}}
 @media(max-width:600px){.res thead{display:none}.res tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.res td{border:0;padding:0}.res td:first-child{grid-column:1/-1;color:var(--mut);font-size:14px}.res td:nth-child(2){font-weight:600}}
 input{min-height:44px}
-@media(prefers-reduced-motion:reduce){.shake,body.hof #r-chip{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.shake,body.hof #r-chip,.tnum.low{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -212,8 +210,7 @@ input{min-height:44px}
 
 <section id="flight" aria-label="Your flight">
   <canvas id="fl" aria-hidden="true"></canvas>
-  <div class="route"><div class="wrap"><div class="in" id="route"></div></div></div>
-  <div class="hud"><div class="wrap"><p><b id="h-mi">0</b> miles flown</p><small id="h-next">Next stop: Dayton in 50 mi</small></div></div>
+  <div class="hud"><div class="wrap"><div><p><b id="h-mi">0</b> miles flown</p><small id="h-next">Next stop: Dayton in 50 mi</small></div><div class="togo"><p><b id="h-left">4,900</b> mi</p><small>to Rome</small></div></div></div>
 </section>
 
 <main>
@@ -258,7 +255,7 @@ input{min-height:44px}
       </div>
       <p class="q" id="p-q"></p>
       <div id="p-ask">
-        <div class="timer" id="timer"><i id="tbar"></i></div>
+        <div class="clock"><div class="timer" id="timer"><i id="tbar"></i></div><span class="tnum" id="tnum" aria-hidden="true">20</span></div>
         <form class="ans" id="p-form" autocomplete="off">
           <input id="p-in" maxlength="60" placeholder="Type your answer" aria-label="Your answer" autocapitalize="off" spellcheck="false">
           <button class="pri big" type="submit">Lock it in</button>
@@ -439,39 +436,75 @@ function clouds(par,size,y0,y1,col,sp,ppm,px,salt){
 function ridge(col,base,amp,par,f1,f2,ppm,px,W){fc.fillStyle=col;fc.beginPath();fc.moveTo(0,FH);
   for(let x=0;x<=W+6;x+=6){const m=cam+(x-px)/ppm,u=cam*par+(x-px)/ppm;fc.lineTo(x,base-land(m)*amp*(.55+.25*Math.sin(u*f1)+.2*Math.sin(u*f2+1.3)))}
   fc.lineTo(W,FH);fc.fill()}
-/* side view of a four-engine bomber: silver body, St. X blue tail with a white X, red stripe */
+/* side view of a B-17 style bomber: natural-metal body, St. X blue fin with a white X, X insignia */
 function plane(x,y,s,tilt){
-  fc.save();fc.translate(x,y);fc.rotate(tilt);fc.scale(s/100,s/100);
-  fc.fillStyle='#9fb0d0';fc.beginPath();fc.ellipse(-2,-3,30,2.6,-.04,0,7);fc.fill();                                   // far wing
-  fc.fillStyle='#8f9fc2';fc.fillRect(-4,-7,9,5);fc.fillRect(12,-6,8,4);                                                 // far engines
-  fc.fillStyle='#123a96';fc.beginPath();fc.moveTo(-36,-2);fc.quadraticCurveTo(-40,-24,-46,-30);fc.lineTo(-54,-30);fc.quadraticCurveTo(-54,-12,-52,0);fc.closePath();fc.fill(); // tail fin
-  fc.strokeStyle='#fff';fc.lineWidth=2.2;fc.beginPath();fc.moveTo(-51,-24);fc.lineTo(-44,-14);fc.moveTo(-44,-24);fc.lineTo(-51,-14);fc.stroke();
-  fc.fillStyle='#d8dfec';fc.beginPath();fc.ellipse(-46,1,13,2.4,0,0,7);fc.fill();                                         // tailplane
-  fc.fillStyle='#f3f6fb';fc.beginPath();fc.moveTo(-56,-2);fc.quadraticCurveTo(-30,-9,22,-9);fc.quadraticCurveTo(46,-9,52,-1);fc.quadraticCurveTo(48,8,24,8);fc.lineTo(-50,3);fc.closePath();fc.fill(); // fuselage
-  fc.fillStyle='rgba(18,40,90,.14)';fc.beginPath();fc.moveTo(-50,3);fc.lineTo(24,8);fc.quadraticCurveTo(48,8,52,-1);fc.lineTo(-54,0);fc.closePath();fc.fill(); // belly shade
-  fc.fillStyle='#e0312b';fc.beginPath();fc.moveTo(-52,-.4);fc.lineTo(40,-1.2);fc.lineTo(40,1.2);fc.lineTo(-51,1.6);fc.closePath();fc.fill(); // stripe
-  fc.fillStyle='#1b2a4f';for(let i=-34;i<14;i+=6.5)fc.fillRect(i,-5.6,3.2,2.2);                                          // windows
-  fc.beginPath();fc.moveTo(26,-9);fc.quadraticCurveTo(38,-9.5,44,-4);fc.lineTo(29,-4);fc.closePath();fc.fill();             // cockpit
-  fc.fillStyle='rgba(255,255,255,.6)';fc.fillRect(32,-7.4,6,1.4);
-  fc.fillStyle='#a9c6ea';fc.beginPath();fc.ellipse(50,-.5,3.6,4.4,0,0,7);fc.fill();                                         // nose glass
-  fc.fillStyle='#c9d3e6';fc.beginPath();fc.moveTo(-14,3);fc.lineTo(28,4);fc.quadraticCurveTo(30,8,26,9);fc.lineTo(-10,8);fc.closePath();fc.fill(); // near wing
-  for(const ex of [0,16]){fc.fillStyle='#dfe5f0';fc.beginPath();fc.roundRect?fc.roundRect(ex-2,3,14,7,3.5):fc.rect(ex-2,3,14,7);fc.fill();   // engines
-    fc.fillStyle='#123a96';fc.fillRect(ex+9,3.6,2.4,5.8);
-    fc.fillStyle='rgba(255,255,255,.4)';fc.beginPath();fc.ellipse(ex+13,6.5,1.6,10,0,0,7);fc.fill();
-    const c=Math.cos(prop+ex)*10;fc.strokeStyle='#1b2a4f';fc.lineWidth=1.8;fc.beginPath();fc.moveTo(ex+13,6.5-c);fc.lineTo(ex+13,6.5+c);fc.stroke()}
+  fc.save();fc.translate(x,y);fc.rotate(tilt);fc.scale(s/100,s/100);fc.lineJoin='round';
+  // horizontal tail
+  fc.fillStyle='#b8c1d1';fc.beginPath();fc.moveTo(-54,-1.2);fc.quadraticCurveTo(-46,-3.4,-35,-1.4);fc.lineTo(-35,.2);fc.quadraticCurveTo(-46,1.2,-54,.6);fc.closePath();fc.fill();
+  // tall dorsal fin
+  fc.fillStyle='#123a96';fc.beginPath();fc.moveTo(-12,-6.4);fc.quadraticCurveTo(-31,-7.6,-38,-15);fc.lineTo(-42.5,-24.5);fc.quadraticCurveTo(-45,-29.5,-49,-29.2);fc.quadraticCurveTo(-52.6,-28.6,-52.6,-23);fc.lineTo(-53.4,-3.2);fc.closePath();fc.fill();
+  fc.fillStyle='#2a55bf';fc.beginPath();fc.moveTo(-38,-15);fc.lineTo(-42.5,-24.5);fc.quadraticCurveTo(-45,-29.5,-49,-29.2);fc.lineTo(-48.6,-27.6);fc.quadraticCurveTo(-45.6,-27.6,-43.6,-23.6);fc.lineTo(-39.6,-15.4);fc.closePath();fc.fill();
+  fc.strokeStyle='rgba(255,255,255,.28)';fc.lineWidth=.5;fc.beginPath();fc.moveTo(-47.6,-26);fc.lineTo(-47.8,-4);fc.stroke();
+  fc.strokeStyle='#fff';fc.lineWidth=1.9;fc.lineCap='round';fc.beginPath();fc.moveTo(-48.4,-20.5);fc.lineTo(-42.8,-12.5);fc.moveTo(-42.8,-20.5);fc.lineTo(-48.4,-12.5);fc.stroke();
+  // fuselage, natural metal
+  const mg=fc.createLinearGradient(0,-11,0,7);mg.addColorStop(0,'#f1f4f8');mg.addColorStop(1,'#a7b1c2');
+  fc.fillStyle=mg;fc.beginPath();fc.moveTo(-54,-1.6);fc.quadraticCurveTo(-30,-5.6,12,-6.8);fc.lineTo(22,-6.8);fc.quadraticCurveTo(26,-11,33,-10.6);fc.quadraticCurveTo(38,-10.1,40,-6.7);
+  fc.quadraticCurveTo(48,-6.1,52.6,-.6);fc.quadraticCurveTo(52.2,4.8,44,6.2);fc.lineTo(10,6.9);fc.quadraticCurveTo(-30,6.4,-54,.7);fc.closePath();fc.fill();
+  fc.strokeStyle='rgba(40,52,80,.45)';fc.lineWidth=.55;fc.stroke();
+  fc.strokeStyle='rgba(60,75,105,.22)';fc.lineWidth=.45;fc.beginPath();for(const px0 of [6,-12,-30,-42]){fc.moveTo(px0,-6.4);fc.lineTo(px0,6.4)}fc.stroke();
+  // insignia: white bars with a red stripe, blue disc with a white X
+  fc.fillStyle='#fff';fc.fillRect(-23,-1.7,15,3.4);fc.fillStyle='#e0312b';fc.fillRect(-23,-.45,15,.9);
+  fc.fillStyle='#123a96';fc.beginPath();fc.arc(-15.5,0,3.9,0,7);fc.fill();
+  fc.strokeStyle='#fff';fc.lineWidth=1.2;fc.beginPath();fc.moveTo(-17.4,-1.9);fc.lineTo(-13.6,1.9);fc.moveTo(-13.6,-1.9);fc.lineTo(-17.4,1.9);fc.stroke();
+  // glass nose, chin turret, cockpit, top turret, waist window, tail gun, ball turret
+  fc.fillStyle='#9cc3e6';fc.beginPath();fc.moveTo(45.4,-5.9);fc.quadraticCurveTo(51,-4.6,52.6,-.6);fc.quadraticCurveTo(52.2,3.4,47.2,4.9);fc.quadraticCurveTo(44.6,0,45.4,-5.9);fc.fill();
+  fc.strokeStyle='rgba(30,45,80,.5)';fc.lineWidth=.45;fc.beginPath();fc.moveTo(48.6,-5);fc.quadraticCurveTo(47.4,0,49.4,4.2);fc.moveTo(46,-1);fc.lineTo(52.4,-1.2);fc.stroke();
+  fc.fillStyle='rgba(255,255,255,.7)';fc.fillRect(47.5,-4.2,2.6,.9);
+  fc.strokeStyle='#3a4560';fc.lineWidth=.55;fc.beginPath();fc.moveTo(45.6,7.4);fc.lineTo(50,7.6);fc.moveTo(45.6,8.4);fc.lineTo(49.6,8.7);fc.stroke();
+  fc.fillStyle='#8592aa';fc.beginPath();fc.moveTo(41.6,5.8);fc.lineTo(46.6,5.6);fc.quadraticCurveTo(47.4,8.8,44,9.2);fc.quadraticCurveTo(41.2,9,41.6,5.8);fc.fill();
+  fc.fillStyle='#3c4a68';fc.fillRect(43.4,6.7,2.2,1.4);
+  fc.fillStyle='#22304d';fc.beginPath();fc.moveTo(25.4,-9.2);fc.quadraticCurveTo(30,-10.4,34.6,-10);fc.quadraticCurveTo(37.4,-9.2,38.4,-7.3);fc.lineTo(26.6,-7.3);fc.closePath();fc.fill();
+  fc.fillStyle='rgba(255,255,255,.55)';fc.fillRect(31,-9.4,4.4,.8);
+  fc.strokeStyle='#8f9bb2';fc.lineWidth=.5;fc.beginPath();fc.moveTo(30.6,-10.2);fc.lineTo(31,-7.3);fc.moveTo(35.4,-9.8);fc.lineTo(35,-7.3);fc.stroke();
+  fc.fillStyle='#7fa6cf';fc.beginPath();fc.ellipse(18.8,-6.9,3.5,2.7,0,Math.PI,0);fc.fill();fc.fillStyle='rgba(255,255,255,.5)';fc.fillRect(17.2,-8.6,1.8,.7);
+  fc.fillStyle='#2a3654';fc.fillRect(-25.5,-4.6,4.4,2.2);fc.fillRect(-55,-1.2,2.2,1.6);
+  fc.strokeStyle='#3a4560';fc.lineWidth=.55;fc.beginPath();fc.moveTo(-2.6,8.4);fc.lineTo(-7.4,10.6);fc.moveTo(-2,9.2);fc.lineTo(-6.6,11.6);fc.stroke();
+  const bt=fc.createRadialGradient(-2.4,6.6,.4,-1.5,6.6,3);bt.addColorStop(0,'#dfe7f2');bt.addColorStop(1,'#7d8aa4');
+  fc.fillStyle=bt;fc.beginPath();fc.arc(-1.5,6.4,2.7,0,Math.PI);fc.fill();fc.fillStyle='#3c4a68';fc.fillRect(-2.6,7.2,2.2,1.1);
+  // wing seen edge-on, black de-icing boot on the leading edge
+  fc.fillStyle='#c6cedb';fc.beginPath();fc.moveTo(-6,2.6);fc.quadraticCurveTo(8,-.4,21,.2);fc.quadraticCurveTo(23.4,1.4,21,2.8);fc.quadraticCurveTo(8,3.8,-6,3.6);fc.closePath();fc.fill();
+  fc.strokeStyle='#2a3149';fc.lineWidth=.9;fc.beginPath();fc.moveTo(19.6,.1);fc.quadraticCurveTo(23.2,1.4,19.8,2.9);fc.stroke();
+  // engines: far one peeking behind, near radial with a spinning three-blade prop
+  const eng=(ex,ey,sh)=>{fc.fillStyle=sh;fc.beginPath();fc.moveTo(ex-12,ey-2.4);fc.quadraticCurveTo(ex-2,ey-3.8,ex+2.6,ey-3.4);fc.lineTo(ex+2.6,ey+3.4);fc.quadraticCurveTo(ex-2,ey+3.8,ex-12,ey+2.4);fc.closePath();fc.fill();
+    fc.strokeStyle='rgba(40,52,80,.35)';fc.lineWidth=.45;fc.stroke();
+    fc.fillStyle='#2a3149';fc.beginPath();fc.ellipse(ex+3,ey,1.5,3.6,0,0,7);fc.fill();
+    const pd=fc.createLinearGradient(0,ey-10.5,0,ey+10.5);pd.addColorStop(0,'rgba(40,50,75,0)');pd.addColorStop(.5,'rgba(40,50,75,.3)');pd.addColorStop(1,'rgba(40,50,75,0)');
+    fc.fillStyle=pd;fc.beginPath();fc.ellipse(ex+4.6,ey,1.4,10.5,0,0,7);fc.fill();
+    fc.strokeStyle='rgba(40,50,75,.28)';fc.lineWidth=1.1;fc.lineCap='round';fc.beginPath();for(let b=0;b<3;b++){const a=prop+ex+b*2.094;fc.moveTo(ex+4.6,ey);fc.lineTo(ex+4.6,ey+Math.cos(a)*9.8)}fc.stroke();
+    fc.fillStyle='#d9dfe9';fc.beginPath();fc.ellipse(ex+4.9,ey,1.3,1.6,0,0,7);fc.fill()};
+  eng(24.6,.2,'#aab4c5');eng(22.4,2.4,'#dde3ec');
   fc.restore();
 }
+/* each stop is a little skyline in the ground colour; a few get their famous shape */
+const box=(x,y,w,h)=>fc.fillRect(Math.round(x),Math.round(y-h),Math.round(w),Math.round(h));
+const LANDMARK={
+  'Finneytown':(x,g)=>{const c=fc.fillStyle;box(x-34,g,52,24);box(x-14,g-22,12,22);fc.beginPath();fc.moveTo(x-17,g-44);fc.lineTo(x-8,g-56);fc.lineTo(x+1,g-44);fc.fill();fc.fillStyle='rgba(255,236,180,.8)';for(let i=0;i<5;i++)box(x-30+i*9.5,g-11,4,6);box(x-10,g-33,4,5);fc.fillStyle=c;return 56},
+  'Washington, D.C.':(x,g)=>{box(x-26,g,40,9);box(x-16,g-9,20,6);fc.beginPath();fc.ellipse(x-6,g-15,9,10,0,Math.PI,0);fc.fill();box(x-7,g-25,2,6);fc.beginPath();fc.moveTo(x+19,g);fc.lineTo(x+20.5,g-52);fc.lineTo(x+22,g-56);fc.lineTo(x+23.5,g-52);fc.lineTo(x+25,g);fc.fill();return 56},
+  'New York':(x,g)=>{[[-30,7,22],[-22,8,34],[-13,9,58],[-3,7,40],[5,8,30],[14,6,46],[21,8,26]].forEach(([dx,w,h])=>box(x+dx,g,w,h));box(x-11,g-58,5,8);box(x-9.5,g-66,2,8);return 74},
+  'London':(x,g)=>{box(x-26,g,46,12);box(x-4,g,8,40);fc.beginPath();fc.moveTo(x-5,g-40);fc.lineTo(x,g-52);fc.lineTo(x+5,g-40);fc.fill();fc.fillStyle='rgba(255,255,255,.7)';circ(x,g-33,2.2);return 52},
+  'Paris':(x,g)=>{fc.beginPath();fc.moveTo(x-14,g);fc.quadraticCurveTo(x-6,g-14,x-3,g-38);fc.lineTo(x-1,g-60);fc.lineTo(x+1,g-60);fc.lineTo(x+3,g-38);fc.quadraticCurveTo(x+6,g-14,x+14,g);fc.lineTo(x+8,g);fc.quadraticCurveTo(x,g-10,x-8,g);fc.closePath();fc.fill();box(x-8,g-17,16,2);box(x-4.5,g-36,9,2);box(x-30,g,12,10);box(x+18,g,14,13);return 62},
+  'Loyola, Spain':(x,g)=>{box(x-30,g,60,12);fc.beginPath();fc.ellipse(x,g-12,12,14,0,Math.PI,0);fc.fill();box(x-2,g-34,4,8);return 36},
+  'Rome':(x,g)=>{box(x-34,g,68,18);fc.beginPath();fc.ellipse(x,g-18,22,22,0,Math.PI,0);fc.fill();box(x-3,g-48,6,10);circ(x,g-50,3.5);box(x-.8,g-60,1.6,8);return 60}};
+let pbox=[0,0,0];
 function landmark(x,gy,s,passed,ink){
-  fc.fillStyle=ink;
-  if(s.m===0){ // St. X on the hill: hall with a bell tower
-    fc.fillRect(x-34,gy-24,52,24);fc.fillRect(x-14,gy-44,12,22);fc.beginPath();fc.moveTo(x-17,gy-44);fc.lineTo(x-8,gy-54);fc.lineTo(x+1,gy-44);fc.fill();
-    fc.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<5;i++)fc.fillRect(x-30+i*9.5,gy-17,4,6);fc.fillStyle=ink}
-  else if(s.m===GOAL){fc.beginPath();fc.ellipse(x,gy-26,22,20,0,Math.PI,0);fc.fill();fc.fillRect(x-30,gy-26,60,26);fc.fillRect(x-2,gy-58,4,14);circ(x,gy-46,4.5)}
-  const top=s.m===0?gy-54:s.m===GOAL?gy-58:gy-40;
-  if(s.m!==0&&s.m!==GOAL){fc.fillRect(x-1,top,2,gy-top)}
-  if(s.m!==0&&s.m!==GOAL){fc.fillStyle=passed?'#e0312b':'#fff';fc.beginPath();fc.moveTo(x+1,top);fc.lineTo(x+15,top+4.5);fc.lineTo(x+1,top+9);fc.fill()}
+  fc.fillStyle=ink;let h;
+  if(LANDMARK[s.n])h=LANDMARK[s.n](x,gy);
+  else{h=0;const n=4+Math.floor(hash(s.m)*4);for(let i=0;i<n;i++){const w=6+hash(s.m+i*3.7)*7,bh=8+hash(s.m*1.3+i)*24,dx=-n*4.5+i*9;box(x+dx,gy,w,bh);h=Math.max(h,bh)}
+    if(hash(s.m+5)>.5){box(x+n*4.5-2,gy,3,h+10);h+=10}}
   if(FH<300)return;
-  fc.font='600 13px Archivo,sans-serif';fc.textAlign='center';fc.fillStyle='rgba(8,20,55,.35)';fc.fillText(s.n,x,top-9);fc.fillStyle='#fff';fc.fillText(s.n,x,top-10);
+  // keep the name clear of the bomber: fade it while the plane is overhead
+  const ly=gy-h-10,a=ly>pbox[2]+16?1:Math.min(1,Math.max(0,(Math.abs(x-pbox[0])-pbox[1])/50));if(a<=0)return;
+  fc.globalAlpha=a;fc.font='600 13px Archivo,sans-serif';fc.textAlign='center';fc.fillStyle='rgba(8,20,55,.35)';fc.fillText(s.n,x,ly+1);fc.fillStyle=passed?'#fff':'rgba(255,255,255,.88)';fc.fillText(s.n,x,ly);fc.globalAlpha=1;
 }
 function drawFlight(dt){
   const W=FW,H=FH;if(!W||!H)return;fc.setTransform(dpr,0,0,dpr,0,0);
@@ -485,7 +518,7 @@ function drawFlight(dt){
   clouds(.6,H*.17,H*.12,gy*.6,mix('#ffffff',bot,.2),55,ppm,px,2);
   ridge(mix(bot,'#163a80',.6),gy+2,26,.7,.07,.021,ppm,px,W);
   // contrail
-  const len=Math.min(W*.32,70+Math.abs(speed)*.9);const pw=Math.max(118,Math.min(210,W*.17));const bob=calm?0:Math.sin(performance.now()/650)*3;const py=Math.min(H*.42,gy*.56)+bob;
+  const len=Math.min(W*.32,70+Math.abs(speed)*.9);const pw=Math.max(132,Math.min(250,W*.2));const bob=calm?0:Math.sin(performance.now()/650)*3;const py=Math.min(H*.42,gy*.56)+bob;
   const cg=fc.createLinearGradient(px-pw*.5-len,0,px-pw*.5,0);cg.addColorStop(0,'rgba(255,255,255,0)');cg.addColorStop(1,'rgba(255,255,255,.8)');
   fc.strokeStyle=cg;fc.lineWidth=2.5;fc.lineCap='round';fc.beginPath();for(const dy of [.05,.09]){fc.moveTo(px-pw*.5-len,py+pw*dy);fc.lineTo(px-pw*.08,py+pw*dy)}fc.stroke();
   // near ground, or water over the Atlantic
@@ -501,6 +534,7 @@ function drawFlight(dt){
     else if(h<.5){fc.fillRect(x-1,y-6,2,8);circ(x,y-10-h*6,5+h*5)}
     else if(h>.94){fc.fillRect(x-8,y-9,16,11);fc.beginPath();fc.moveTo(x-10,y-9);fc.lineTo(x,y-16);fc.lineTo(x+10,y-9);fc.fill()}}
   for(let k=Math.floor(m0/70);k<=m1/70;k++){const m=k*70+hash(k)*50;if(land(m)>0||hash(k+8)>.5)continue;const x=px+(m-cam)*ppm;fc.fillRect(x-14,gy+5,28,5);fc.fillRect(x-4,gy-2,7,7)}
+  pbox=[px-pw*.05,pw*.6,py+pw*.2];
   for(const st of STOPS){const x=px+(st.m-cam)*ppm;if(x<-120||x>W+120)continue;landmark(x,gy-(Math.sin(st.m*.08)*4+Math.sin(st.m*.023)*7)*land(st.m),st,cam>=st.m-.5,ink)}
   let qx=px,qy=py,tilt=calm?0:-Math.min(.08,Math.max(0,speed)/5000);
   if(loopT>=0){loopT+=dt/1.9;const a=Math.min(1,loopT)*Math.PI*2,R=Math.min(pw*.5,Math.max(30,(py-60)*.5));qx=px+R*Math.sin(a);qy=py-R+R*Math.cos(a);tilt=-a;
@@ -511,10 +545,8 @@ function drawFlight(dt){
   floaters=floaters.filter(f=>(f.life-=dt)>0);
   for(const f of floaters){const k=1-f.life/1.8;fc.globalAlpha=Math.min(1,f.life*1.5);fc.font=`800 ${Math.round(Math.min(32,H*.11))}px Archivo,sans-serif`;fc.textAlign='center';const tx=Math.min(FW-70,px+pw*.85),ty=py-pw*.12-k*30;fc.fillStyle='rgba(8,20,55,.35)';fc.fillText(f.t,tx+1,ty+2);fc.fillStyle=f.g?'#fff':'#ffd9d6';fc.fillText(f.t,tx,ty);fc.globalAlpha=1}
 }
-const routeEl=$('#route');
-routeEl.innerHTML='<i class="ln"></i><i class="ln done" id="rt-done"></i>'+STOPS.map(s=>{const p=s.m/GOAL*100;return`<span class="st" data-m="${s.m}" style="left:${p}%"></span>`+(s.lb?`<span class="lb${s.m===0?' l0':s.m===GOAL?' l1':''}" style="left:${p}%">${esc(s.n)}</span>`:'')}).join('')+'<span class="me" id="rt-me"></span>';
-const stEls=[...routeEl.querySelectorAll('.st')];let hudShown=-1;
-function hud(){const c=Math.round(cam);if(c===hudShown)return;hudShown=c;$('#h-mi').textContent=fmt(c);const p=Math.min(100,c/GOAL*100);$('#rt-done').style.width=p+'%';$('#rt-me').style.left=p+'%';stEls.forEach(e=>e.classList.toggle('pass',c>=+e.dataset.m));
+let hudShown=-1;
+function hud(){const c=Math.round(cam);if(c===hudShown)return;hudShown=c;$('#h-mi').textContent=fmt(c);$('#h-left').textContent=fmt(Math.max(0,GOAL-c));
   const nx=STOPS.find(s=>s.m>c);$('#h-next').textContent=nx?`Next stop: ${nx.n} in ${fmt(nx.m-c)} mi`:'You made it to Rome!'}
 function whereText(mi){const past=[...STOPS].reverse().find(s=>s.m<=mi),nx=STOPS.find(s=>s.m>mi);if(!nx)return'Perfect mission: you flew all the way to Rome.';if(mi<=0)return"Your bomber never left Finneytown.";const over=mi>OCEAN[0]&&mi<OCEAN[1]?' You ran out of fuel over the Atlantic.':'';return`You made it past ${past.n}, ${fmt(nx.m-mi)} miles short of ${nx.n}.${over}`}
 function flightLoop(now){const dt=Math.min(.05,(now-lastF)/1000);lastF=now;
@@ -608,9 +640,10 @@ function ask(){
 }
 function tick(now){
   if(!answering)return;
-  const left=SECONDS-(now-tStart)/1000;
+  const left=Math.min(SECONDS,SECONDS-(now-tStart)/1000);
   $('#tbar').style.transform=`scaleX(${Math.max(0,left/SECONDS)})`;
   $('#timer').classList.toggle('low',left<5);
+  const sec=Math.max(0,Math.ceil(left)),tn=$('#tnum');if(tn.textContent!==String(sec)){tn.textContent=sec;tn.classList.toggle('low',left<5)}
   const s=Math.ceil(left);if(left<5&&s!==lastTick&&s>0){lastTick=s;tone(880,.05,'square',.05)}
   if(left<=0)return record(null);
   raf=requestAnimationFrame(tick);
