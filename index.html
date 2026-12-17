@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xillion · the daily St. X trivia game</title>
-<meta name="claude:search" content="Xillion, a fan-made daily trivia game for St. X Bombers where the rarest correct answer scores the most. Each day brings seven St. X themed prompts with a 20-second timer, and every answer has a set rarity from Freshman to Hall of Fame that decides how far your bomber flies from Finneytown to Rome. Clean white page in St. X blue with a red, white and blue bomber flying across an illustrated sky, plus a prompt maker for scheduling questions. A daily rarity trivia game.">
+<meta name="claude:search" content="Xillion, a fan-made daily trivia game for St. X Bombers where the rarest correct answer scores the most. Each day brings seven St. X themed prompts with a 20-second timer, and every answer has a set rarity from Freshman to Hall of Fame that decides how far your bomber flies from Finneytown to Rome. Clean white page in St. X blue: today's game is a boarding pass from Finneytown to Rome, a red, white and blue bomber flies across an illustrated sky, and a Hall of Fame answer turns the screen red while the bomber loops trailing air-show smoke. Includes a prompt maker for scheduling questions. A daily rarity trivia game.">
 <meta name="description" content="Xillion is a fan-made daily trivia game for St. X Bombers. Seven St. X prompts a day, 20 seconds each: the rarer your answer, the farther your bomber flies.">
 <meta property="og:title" content="Xillion · the daily St. X trivia game">
 <meta property="og:description" content="Seven St. X prompts a day. The rarer your answer, the farther your bomber flies.">
@@ -72,9 +72,26 @@ main{flex:1;padding-bottom:64px}
 .route .l0{transform:none}.route .l1{transform:translateX(-100%)}
 .route .me{position:absolute;top:-1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red);border:2.5px solid #fff}
 @media(max-width:600px){.route .lb:not(.l0):not(.l1){display:none}#flight{height:240px}.top .wrap{flex-wrap:nowrap}nav button{padding:0 12px;font-size:15px}.mark b{font-size:26px}}
-/* start */
-.start{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);padding-top:clamp(28px,4.5vw,56px);align-items:start}
-.lede{font-size:18px;max-width:46ch;margin:0}
+/* start: today's boarding pass */
+.start{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-top:clamp(28px,4.5vw,52px);align-items:start}
+.pass{--stub:190px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);grid-template-rows:auto 1fr;background:light-dark(#fff,#131c33);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -26px light-dark(rgba(12,23,52,.35),rgba(0,0,0,.6))}
+.pass::before,.pass::after{content:"";position:absolute;left:calc(100% - var(--stub));width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line);z-index:1}
+.pass::before{top:-13px;clip-path:inset(50% 0 0 0)}.pass::after{bottom:-13px;clip-path:inset(0 0 50% 0)}
+.pass-main{padding:0 0 22px}
+.pass-top{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;background:var(--blue);color:#fff;padding:12px 24px;font-weight:700;border-radius:12px 12px 0 0;margin:-1.5px -1.5px 0}
+.pass-top span:first-child{font-weight:900;font-stretch:125%}
+.legs{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:16px;padding:22px 24px 6px}
+.legs small,.fields dt,.pass-stub small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.legs b{display:block;font:900 clamp(36px,3.9vw,48px)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;color:var(--blue2);margin:2px 0}
+.legs span{font-weight:600}
+.legs .to{text-align:end}
+.legs-plane{width:100%;height:22px;color:var(--red)}
+.fields{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 24px;margin:16px 24px 0;padding-top:16px;border-top:1.5px dashed var(--line)}
+.fields div{min-width:0}.fields dd{margin:2px 0 0;font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.pass-stub{border-left:2px dashed var(--line);padding:24px 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:light-dark(#f6f8fc,#18223d);border-radius:0 0 12px 0}
+.pass-stub .big{width:100%;padding:0 16px}
+#s-status{color:var(--mut);font-size:14px}
+.howto h3{margin-top:4px}
 #s-status{color:var(--mut)}
 .ladder{display:grid;gap:0;border-top:2px solid var(--ink)}
 .rung{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -90,6 +107,18 @@ main{flex:1;padding-bottom:64px}
 .sqs{display:inline-flex;gap:4px;vertical-align:middle}
 .sqs i{width:16px;height:16px;border-radius:3px;display:block}
 .sqs i.t-miss{background:transparent}
+/* Hall of Fame takeover */
+#v-play{transition:background-color .35s}
+body.hof main{padding-bottom:0}
+body.hof #v-play{background:var(--red);color:#fff;box-shadow:0 0 0 100vmax var(--red);clip-path:inset(0 -100vmax);padding-bottom:56px}
+body.hof #v-play .kick,body.hof #v-play .muted,body.hof .top-list li.me .fill span::after{color:rgba(255,255,255,.82)}
+body.hof #v-play .pip{background:rgba(255,255,255,.3)}body.hof #v-play .pip.on{background:#fff}
+body.hof #r-chip{background:none;padding:0;color:#fff;font:900 clamp(46px,7vw,88px)/.95 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;white-space:normal;display:block;margin:6px 0 8px;animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
+body.hof #v-play .pts{color:#fff}
+body.hof .top-list .fill{background:rgba(255,255,255,.14)}body.hof .top-list .fill i{background:#fff;opacity:.22}body.hof .top-list li.me .fill i{background:#fff;opacity:.4}
+body.hof #v-play button.pri{background:#fff;border-color:#fff;color:var(--red)}
+body.hof :focus-visible{outline-color:#fff}
+@keyframes stamp{from{transform:scale(1.6);opacity:0}to{transform:none;opacity:1}}
 /* play */
 .panel{padding-top:clamp(24px,4vw,44px)}
 .ptop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -159,10 +188,11 @@ footer{background:var(--blue);color:#dfe7fb;font-size:14px}
 footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-block:22px}
 footer b{font-weight:900;font-stretch:125%;font-size:18px;color:#fff}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(max-width:760px){.pass{grid-template-columns:minmax(0,1fr)}.pass::before,.pass::after{display:none}.pass-stub{border-left:0;border-top:2px dashed var(--line);border-radius:0 0 12px 12px}.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields .wide{grid-column:1/-1;order:3}}
 @media(max-width:760px){.start,.reveal,.final,.board{grid-template-columns:minmax(0,1fr)}.rung{grid-template-columns:7.6em minmax(0,1fr) 4.4em;gap:10px}.mark span{display:none}}
 @media(max-width:600px){.res thead{display:none}.res tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.res td{border:0;padding:0}.res td:first-child{grid-column:1/-1;color:var(--mut);font-size:14px}.res td:nth-child(2){font-weight:600}}
 input{min-height:44px}
-@media(prefers-reduced-motion:reduce){.shake{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.shake,body.hof #r-chip{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -190,19 +220,30 @@ input{min-height:44px}
   <!-- START -->
   <section class="view wrap" id="v-start">
     <div class="start">
-      <div>
-        <p class="kick" id="s-date">Loading today's prompts…</p>
-        <h2>Say what nobody else says.</h2>
-        <p class="lede">Fly your bomber from Finneytown to Rome. Seven prompts, 20 seconds each. Any correct answer counts, but the rarer it is, the farther you fly.</p>
-        <div class="row">
+      <article class="pass" aria-label="Today's flight">
+        <div class="pass-top"><span>Xillion Air</span><span id="pass-no">Flight</span></div>
+        <div class="pass-main">
+          <div class="legs">
+            <div><small>From</small><b>STX</b><span>Finneytown</span></div>
+            <svg class="legs-plane" viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h86" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/><path fill="currentColor" d="M118 12c0-1.6-1.6-2.6-3.6-2.6h-9.2L96 0h-4.2l4.6 9.4H88l-3.4-4.2h-3l2.1 6.8-2.1 6.8h3l3.4-4.2h8.4L91.8 24H96l9.2-9.4h9.2c2 0 3.6-1 3.6-2.6z"/></svg>
+            <div class="to"><small>To</small><b>ROM</b><span>Rome</span></div>
+          </div>
+          <dl class="fields">
+            <div><dt>Date</dt><dd id="s-date">Loading…</dd></div>
+            <div class="wide"><dt>Today's theme</dt><dd id="pass-theme">St. X</dd></div>
+            <div><dt>Prompts</dt><dd>7 × 20 sec</dd></div>
+          </dl>
+        </div>
+        <div class="pass-stub">
+          <small>Boarding now</small>
           <button class="pri big" id="s-go" disabled>Start</button>
           <span id="s-status"></span>
         </div>
-      </div>
-      <div>
-        <h3>How far each answer flies</h3>
+      </article>
+      <div class="howto">
+        <h3>Miles per answer</h3>
         <div class="ladder" id="ladder"></div>
-        <p class="note">Every answer has a set rarity, picked by whoever wrote the prompt. Same answer, same miles, for everyone.</p>
+        <p class="note">Any correct answer counts. Each one has a set rarity, picked by whoever wrote the prompt, so the same answer flies the same distance for everyone. Get from Finneytown to Rome in seven prompts.</p>
       </div>
     </div>
   </section>
@@ -382,6 +423,9 @@ const mix=(c1,c2,t)=>{const a=rgb(c1),b=rgb(c2);return`rgb(${a.map((v,i)=>Math.r
 const SKY=[[0,'#3f7fdc','#b9dbfa'],[.36,'#3a72d2','#ffe0b0'],[.56,'#3b3a8c','#f6946a'],[.76,'#16245e','#4a4f96'],[1,'#0a1433','#22346c']];
 function skyAt(t){for(let i=1;i<SKY.length;i++)if(t<=SKY[i][0]){const a=SKY[i-1],b=SKY[i],k=(t-a[0])/(b[0]-a[0]);return[mix(a[1],b[1],k),mix(a[2],b[2],k)]}return[SKY[4][1],SKY[4][2]]}
 const land=m=>{const d=Math.min(m-OCEAN[0],OCEAN[1]-m);return d<=0?1:Math.max(0,1-d/45)};
+/* Hall of Fame: the bomber flies a loop trailing red, white and blue smoke */
+let loopT=-1,smoke=[];
+function airshow(){if(calm)return;loopT=0;smoke=[]}
 function setFlight(mi,instant){target=mi;if(instant||calm)cam=mi}
 function flyBy(gain){floaters.push({t:gain>0?`+${fmt(gain)} mi`:'Stalled',life:1.8,g:gain})}
 const circ=(x,y,r)=>{fc.beginPath();fc.arc(x,y,r,0,7);fc.fill()};
@@ -458,7 +502,12 @@ function drawFlight(dt){
     else if(h>.94){fc.fillRect(x-8,y-9,16,11);fc.beginPath();fc.moveTo(x-10,y-9);fc.lineTo(x,y-16);fc.lineTo(x+10,y-9);fc.fill()}}
   for(let k=Math.floor(m0/70);k<=m1/70;k++){const m=k*70+hash(k)*50;if(land(m)>0||hash(k+8)>.5)continue;const x=px+(m-cam)*ppm;fc.fillRect(x-14,gy+5,28,5);fc.fillRect(x-4,gy-2,7,7)}
   for(const st of STOPS){const x=px+(st.m-cam)*ppm;if(x<-120||x>W+120)continue;landmark(x,gy-(Math.sin(st.m*.08)*4+Math.sin(st.m*.023)*7)*land(st.m),st,cam>=st.m-.5,ink)}
-  plane(px,py,pw,calm?0:-Math.min(.08,Math.max(0,speed)/5000));
+  let qx=px,qy=py,tilt=calm?0:-Math.min(.08,Math.max(0,speed)/5000);
+  if(loopT>=0){loopT+=dt/1.9;const a=Math.min(1,loopT)*Math.PI*2,R=Math.min(pw*.5,Math.max(30,(py-60)*.5));qx=px+R*Math.sin(a);qy=py-R+R*Math.cos(a);tilt=-a;
+    smoke.push({x:qx-pw*.5*Math.cos(a),y:qy+pw*.5*Math.sin(a),a:1});if(loopT>=1)loopT=-1}
+  if(smoke.length){smoke.forEach(p=>{p.a-=dt*.42;p.x-=dt*70});smoke=smoke.filter(p=>p.a>0);fc.lineCap='round';fc.lineJoin='round';
+    ['#e0312b','#ffffff','#123a96'].forEach((c,ci)=>{fc.strokeStyle=c;fc.lineWidth=Math.max(3,pw*.035);fc.beginPath();smoke.forEach((p,k)=>{const x=p.x,y=p.y+(ci-1)*pw*.04;fc.globalAlpha=Math.max(0,Math.min(1,p.a));k?fc.lineTo(x,y):fc.moveTo(x,y)});fc.stroke()});fc.globalAlpha=1}
+  plane(qx,qy,pw,tilt);
   floaters=floaters.filter(f=>(f.life-=dt)>0);
   for(const f of floaters){const k=1-f.life/1.8;fc.globalAlpha=Math.min(1,f.life*1.5);fc.font=`800 ${Math.round(Math.min(32,H*.11))}px Archivo,sans-serif`;fc.textAlign='center';const tx=Math.min(FW-70,px+pw*.85),ty=py-pw*.12-k*30;fc.fillStyle='rgba(8,20,55,.35)';fc.fillText(f.t,tx+1,ty+2);fc.fillStyle=f.g?'#fff':'#ffd9d6';fc.fillText(f.t,tx,ty);fc.globalAlpha=1}
 }
@@ -481,7 +530,7 @@ let P=null,Pmeta={bonus:true,num:0},day=null,idx=0,tStart=0,raf=0,lastTick=-1,an
 
 /* ---------- views ---------- */
 const VIEWS=['start','play','done','make'];
-function show(v){VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$('#flight').hidden=v==='make';$('#nav-play').setAttribute('aria-current',v!=='make');$('#nav-make').setAttribute('aria-current',v==='make');if(v==='make'&&location.hash!=='#make')history.replaceState(null,'','#make');if(v!=='make'&&location.hash==='#make')history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}
+function show(v){if(v!=='play')document.body.classList.remove('hof');VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$('#flight').hidden=v==='make';$('#nav-play').setAttribute('aria-current',v!=='make');$('#nav-make').setAttribute('aria-current',v==='make');if(v==='make'&&location.hash!=='#make')history.replaceState(null,'','#make');if(v!=='make'&&location.hash==='#make')history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0)}
 $('#ladder').innerHTML=TIERS.map(t=>`<div class="rung"><div><b>${t.name}</b><small>${t.rule}</small></div><div class="track"><i class="b-${t.id}" style="width:${t.pts}%"></i></div><span class="mi">${fmt(t.pts*MPP)} mi</span></div>`).join('');
 $('#pips').innerHTML=Array.from({length:N},()=>'<span class="pip"></span>').join('');
 
@@ -492,7 +541,7 @@ function pickPuzzle(){
   const src=ok?raw:BONUS;
   P=src.prompts.filter(p=>p&&p.q).slice(0,N).map(build);
   const keys=Object.keys(puzzles).filter(k=>k<=TODAY).sort();
-  Pmeta={bonus:!ok,num:ok?keys.indexOf(TODAY)+1:0,sig:P[0].q};
+  Pmeta={bonus:!ok,num:ok?keys.indexOf(TODAY)+1:0,sig:P[0].q,theme:ok?String(raw.theme||'').slice(0,60):'Bonus set'};
 }
 function myDay(){
   const fromDb=myDays[TODAY],local=lsGet()[TODAY];
@@ -503,8 +552,9 @@ function myDay(){
 }
 function refreshStart(){
   if(!P)return;
-  const head=Pmeta.bonus?`${pretty(TODAY)} · Bonus set`:`${pretty(TODAY)} · No. ${Pmeta.num}`;
-  $('#s-date').textContent=head;
+  $('#s-date').textContent=pretty(TODAY,{weekday:'short',month:'short',day:'numeric'});
+  $('#pass-no').textContent=Pmeta.bonus?'Bonus flight':`Flight ${Pmeta.num}`;
+  $('#pass-theme').textContent=Pmeta.theme||'St. X';
   const d=myDay(),n=d?(d.k||[]).length:0;
   const go=$('#s-go');go.disabled=false;
   go.textContent=n>=N?'See my results':n?`Resume (prompt ${n+1})`:'Take off';
@@ -547,6 +597,7 @@ function begin(){
   idx=day.k.length;show('play');ask();
 }
 function ask(){
+  document.body.classList.remove('hof');
   const pip=document.querySelectorAll('.pip');pip.forEach((e,i)=>e.classList.toggle('on',i<idx));
   $('#p-num').textContent=`Prompt ${idx+1} of ${N}`;
   const sofar=day.p.reduce((a,b)=>a+b,0);$('#p-score').textContent=`${sofar} pts`;setFlight(sofar*MPP);
@@ -585,6 +636,7 @@ function reveal(m,res){
   const T=tier(res.t);
   $('#p-ask').hidden=true;$('#p-rev').hidden=false;
   const chip=$('#r-chip');chip.className='chip t-'+T.id;chip.textContent=T.name;
+  document.body.classList.toggle('hof',T.id==='hof');if(T.id==='hof')airshow();
   $('#r-ans').textContent=m?m.c:'No answer';
   const goal=T.pts*MPP,el=$('#r-pts');const t0=performance.now();$('#r-sub').textContent=`${T.pts} points`;
   const count=now=>{const k=Math.min(1,(now-t0)/1400);el.textContent='+'+fmt(goal*(1-(1-k)**3))+' mi';if(k<1)requestAnimationFrame(count)};requestAnimationFrame(count);
@@ -596,7 +648,7 @@ function reveal(m,res){
   if(m&&!list.some(([k])=>k===m.k))list.push([m.k,counts.get(m.k)]);
   $('#r-top').innerHTML=list.length?list.map(([k,e])=>{const pc=Math.round(e.n/tot*100);return`<li class="${m&&k===m.k?'me':''}"><div class="fill"><i style="width:${pc}%"></i><span>${esc(e.c)}</span></div><em>${pc}%</em></li>`}).join(''):'<li class="muted">No answers yet.</li>';
   chord(T.id);
-  if(T.id==='hof')burst(120,['#e0312b','#123a96','#9fb8ee']);else if(T.id==='sr')burst(50,['#123a96','#9fb8ee']);
+  if(T.id==='hof')burst(140,['#ffffff','#123a96','#ffc9c4']);else if(T.id==='sr')burst(50,['#123a96','#9fb8ee']);
   $('#r-next').textContent=idx+1>=N?'See my results':'Next prompt';
   $('#r-next').focus({preventScroll:true});scrollTo({top:0,behavior:calm?'auto':'smooth'});
 }
